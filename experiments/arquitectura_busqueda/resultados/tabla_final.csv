@@ -1,0 +1,5 @@
+candidata,configuracion,recall5_cv,de_cv,recall5_val,ic95_val,recall1,recall10,mrr10,fallo5,practica,teoria,consulta_ms,delta_vs_bm25_opt,ic95_delta,p,mejora,empeora
+bm25_opt,"{""preprocesamiento"": ""raices"", ""k1"": 4.0, ""b"": 0.1, ""peso_titulo"": 2, ""ejemplos"": ""sin_enunciado""}",0.5676,0.1042,0.581,[0.479; 0.681],0.3194,0.662,0.5041,0.3333,0.4722,0.9074,0.3945,,,,,
+denso,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado""}",0.2481,0.1234,0.2407,[0.150; 0.331],0.0833,0.2894,0.1849,0.7083,0.1759,0.4352,0.2137,-0.3403,[-0.444; -0.243],0.0,1.0,31.0
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.5648,0.1123,0.5741,[0.472; 0.678],0.3194,0.662,0.4931,0.3333,0.463,0.9074,0.8375,-0.0069,[-0.035; +0.014],0.784,1.0,2.0
+expansion,"{""modo"": ""fusion"", ""lam"": 0.35, ""umbral_jaccard"": 0.45, ""preguntas_entrenamiento_usadas"": 151}",0.65,0.1315,0.706,[0.616; 0.792],0.375,0.794,0.6213,0.1806,0.6481,0.8796,0.9438,0.125,[+0.049; +0.208],0.0004,14.0,3.0

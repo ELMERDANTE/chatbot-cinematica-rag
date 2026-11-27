@@ -1,0 +1,21 @@
+experimento: arquitectura-busqueda
+candidata: expansion
+modo: fusion
+lam: 0.35
+umbral_jaccard: 0.45
+preguntas_entrenamiento_usadas: 151
+bm25_base:
+  preprocesamiento: raices
+  k1: 4.0
+  b: 0.1
+  peso_titulo: 2
+  ejemplos: sin_enunciado
+codificador_denso: null
+corpus: v5.1
+k_contexto: 5
+k_max: 10
+semilla: 20261015
+bateria: bateria_v4
+bateria_fuente: completa (privada)
+particion_evaluada: validacion
+seleccion: CV de 5 particiones en desarrollo

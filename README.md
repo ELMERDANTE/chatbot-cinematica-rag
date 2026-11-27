@@ -145,7 +145,22 @@ Detalle: [`experiments/optimizacion_hiperparametros/`](experiments/optimizacion_
 
 ![Recall@k vs k — optimización](experiments/optimizacion_hiperparametros/resultados/recall_vs_k.png)
 
-## 10. Estructura del repositorio
+## 10. Otros algoritmos y arquitecturas del buscador
+
+Detalle: [`experiments/arquitectura_busqueda/`](experiments/arquitectura_busqueda/README.md) · notebook: [`notebooks/06_arquitectura_busqueda.ipynb`](notebooks/06_arquitectura_busqueda.ipynb).
+
+| Candidata (holdout de validación, 72 preguntas) | Recall@5 | Δ vs BM25 optimizado (p) | Fallo@5 |
+|---|---|---|---|
+| BM25 optimizado (referencia) | 0,581 | — | 33 % |
+| Denso: embeddings de palabras en español (spaCy) | 0,241 | −0,340 (< 0,001) | 71 % |
+| Híbrido: 0,9·BM25 + 0,1·denso | 0,574 | −0,007 (0,78) | 33 % |
+| BM25 + expansión supervisada con preguntas de entrenamiento (Jaccard ≤ 0,45) | 0,706 | +0,125 (< 0,001) | 18 % |
+
+CV anidada en desarrollo: BM25 optimizado 0,568 · denso 0,248 · híbrido 0,562 · expansión 0,633 (supera a BM25 en 5 de 5 particiones). Con el filtro de Jaccard ≤ 0,35, la diferencia de la expansión en validación es +0,014 (p = 0,82).
+
+![Comparación en validación](experiments/arquitectura_busqueda/resultados/comparacion_validacion.png)
+
+## 11. Estructura del repositorio
 
 ```
 chatbot-cinematica-rag/
@@ -162,16 +177,16 @@ chatbot-cinematica-rag/
 │   ├── bateria/            ← batería v4: versión pública, metadatos y registro de verificación
 │   └── eda/                ← inventario de fuentes revisadas
 ├── prompts/                ← plantillas versionadas del prompt pedagógico
-├── src/                    ← código fuente (rag/: recuperación, enrutador y métricas)
+├── src/                    ← código fuente (rag/: recuperación, enrutador, métricas, búsqueda densa y expansión)
 ├── evaluation/             ← protocolo, métricas y esquema de registro
-├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/)
-├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros
+├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/)
+├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda
 └── results/                ← resultados agregados (eda/: informe, figuras y tablas)
 ```
 
 Cada carpeta contiene su propio `README.md` con su propósito y su contenido previsto.
 
-## 11. Política de datos y ética
+## 12. Política de datos y ética
 
 - **Este repositorio no contiene datos personales de estudiantes.** Los registros de interacción se anonimizan y se almacenan fuera del repositorio.
 - **El corpus se publica completo:** son síntesis propias que citan sus fuentes (Lumbreras y Giancoli) sin reproducir su texto.
@@ -181,7 +196,7 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - Las claves de API se gestionan con variables de entorno (`.env`), nunca en el código.
 - El tratamiento de datos se ajusta a la Ley N.° 29733, Ley de Protección de Datos Personales (Perú).
 
-## 12. Hoja de ruta
+## 13. Hoja de ruta
 
 - [x] Proyecto de investigación (capítulos I–IV)
 - [x] Diseño reproducible del flujo experimental
@@ -195,6 +210,7 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - [x] Importancia de variables del buscador y matriz de consistencia
 - [ ] Experimento de generación: LLM solo vs LLM + RAG
 - [x] Optimización de hiperparámetros del buscador
+- [x] Otros algoritmos y arquitecturas del buscador (denso, híbrido y expansión supervisada)
 - [ ] Corpus v6: fichas nuevas, ejemplos resueltos y problemas de la academia
 - [ ] Implementación del prototipo (RAG + LLM + WhatsApp)
 - [ ] Evaluación técnica (desarrollo → validación → congelamiento → evaluación final)
@@ -202,6 +218,6 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - [ ] Intervención con estudiantes — ciclo 2027-I
 - [ ] Análisis de resultados e informe final
 
-## 13. Cómo citar
+## 14. Cómo citar
 
 > Rojas Zuta, E. D. (2026). *Desarrollo y evaluación de un chatbot educativo basado en IA generativa y RAG para reforzar el aprendizaje de cinemática preuniversitaria en una academia de Chachapoyas* [Proyecto de tesis de maestría]. Universidad Nacional de Ingeniería.

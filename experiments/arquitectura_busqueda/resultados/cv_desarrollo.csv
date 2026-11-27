@@ -1,0 +1,30 @@
+familia,cfg,fold1,fold2,fold3,fold4,fold5,recall5_cv,de_cv
+bm25_opt,{},0.5139,0.7083,0.4306,0.5741,0.6111,0.5676,0.1042
+denso,"{""ponderacion"": ""media"", ""ejemplos"": ""completos""}",0.0972,0.2222,0.0972,0.0694,0.1667,0.1306,0.0626
+denso,"{""ponderacion"": ""media"", ""ejemplos"": ""sin_enunciado""}",0.0972,0.2222,0.125,0.0833,0.1806,0.1417,0.0584
+denso,"{""ponderacion"": ""idf"", ""ejemplos"": ""completos""}",0.1111,0.3611,0.1111,0.1435,0.3611,0.2176,0.1317
+denso,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado""}",0.1389,0.375,0.1528,0.1852,0.3889,0.2481,0.1234
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.4444,0.5972,0.3611,0.4861,0.4722,0.4722,0.0851
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.6}",0.4722,0.6667,0.3889,0.5046,0.5,0.5065,0.1009
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.5,0.7083,0.4167,0.5741,0.5,0.5398,0.1094
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.8}",0.5,0.7083,0.4028,0.5741,0.5972,0.5565,0.1138
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.5139,0.7083,0.4167,0.5741,0.6111,0.5648,0.1088
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.4861,0.5972,0.375,0.4861,0.4722,0.4833,0.0788
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.6}",0.4861,0.6528,0.3889,0.5046,0.5,0.5065,0.0945
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.5,0.7083,0.4167,0.5741,0.5,0.5398,0.1094
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.8}",0.5,0.7083,0.4028,0.5741,0.6111,0.5593,0.1152
+hibrido,"{""ponderacion"": ""media"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.5139,0.7083,0.4167,0.5741,0.6111,0.5648,0.1088
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.4444,0.7083,0.3333,0.5046,0.5,0.4981,0.1363
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""completos"", ""alpha"": 0.6}",0.4722,0.7083,0.3472,0.5324,0.5,0.512,0.1302
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.5,0.7361,0.3611,0.5833,0.5,0.5361,0.1374
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""completos"", ""alpha"": 0.8}",0.5,0.7083,0.4028,0.5833,0.5833,0.5556,0.1133
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.5,0.7083,0.4167,0.5741,0.6111,0.562,0.1106
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.4722,0.7083,0.3611,0.5324,0.5139,0.5176,0.1257
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.6}",0.4861,0.6944,0.375,0.5741,0.5139,0.5287,0.1175
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.5,0.7361,0.375,0.5833,0.5278,0.5444,0.1315
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.8}",0.5,0.7083,0.4028,0.5833,0.5972,0.5583,0.1143
+hibrido,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.5,0.7083,0.4167,0.5741,0.625,0.5648,0.1123
+expansion,"{""modo"": ""concatenar"", ""lam"": null}",0.6389,0.75,0.4722,0.6481,0.6667,0.6352,0.1011
+expansion,"{""modo"": ""fusion"", ""lam"": 0.2}",0.5833,0.7917,0.4583,0.6713,0.6667,0.6343,0.1232
+expansion,"{""modo"": ""fusion"", ""lam"": 0.35}",0.5972,0.8333,0.4722,0.6667,0.6806,0.65,0.1315
+expansion,"{""modo"": ""fusion"", ""lam"": 0.5}",0.625,0.7639,0.5278,0.6065,0.6111,0.6269,0.0855

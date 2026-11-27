@@ -1,0 +1,22 @@
+experimento: arquitectura-busqueda
+candidata: bm25_opt
+preprocesamiento: raices
+k1: 4.0
+b: 0.1
+peso_titulo: 2
+ejemplos: sin_enunciado
+bm25_base:
+  preprocesamiento: raices
+  k1: 4.0
+  b: 0.1
+  peso_titulo: 2
+  ejemplos: sin_enunciado
+codificador_denso: null
+corpus: v5.1
+k_contexto: 5
+k_max: 10
+semilla: 20261015
+bateria: bateria_v4
+bateria_fuente: completa (privada)
+particion_evaluada: validacion
+seleccion: CV de 5 particiones en desarrollo

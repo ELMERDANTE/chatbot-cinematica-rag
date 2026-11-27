@@ -1,0 +1,6 @@
+particion_externa,bm25_opt,denso_cfg,denso,hibrido_cfg,hibrido,expansion_cfg,expansion
+1,0.5139,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado""}",0.1389,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.5,"{""modo"": ""fusion"", ""lam"": 0.35}",0.5972
+2,0.7083,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado""}",0.375,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.7083,"{""modo"": ""concatenar"", ""lam"": null}",0.75
+3,0.4306,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado""}",0.1528,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.4167,"{""modo"": ""fusion"", ""lam"": 0.35}",0.4722
+4,0.5741,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado""}",0.1852,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.5741,"{""modo"": ""fusion"", ""lam"": 0.35}",0.6667
+5,0.6111,"{""ponderacion"": ""idf"", ""ejemplos"": ""sin_enunciado""}",0.3889,"{""ponderacion"": ""media"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.6111,"{""modo"": ""fusion"", ""lam"": 0.35}",0.6806
