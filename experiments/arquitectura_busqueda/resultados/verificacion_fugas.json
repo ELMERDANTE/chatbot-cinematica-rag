@@ -28,6 +28,7 @@
   "particiones": {
    "desarrollo": 151
   },
+  "jaccard_recalculado_en": 151,
   "jaccard_max_vs_no_desarrollo": 0.449,
   "ok": true
  },
