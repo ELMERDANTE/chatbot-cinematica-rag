@@ -160,7 +160,21 @@ CV anidada en desarrollo: BM25 optimizado 0,568 · denso 0,248 · híbrido 0,562
 
 ![Comparación en validación](experiments/arquitectura_busqueda/resultados/comparacion_validacion.png)
 
-## 11. Estructura del repositorio
+## 11. Embeddings contextuales
+
+Detalle: [`experiments/embeddings_contextuales/`](experiments/embeddings_contextuales/README.md) · notebook (Google Colab): [`notebooks/07_embeddings_contextuales.ipynb`](notebooks/07_embeddings_contextuales.ipynb).
+
+| Candidata (holdout de validación, 72 preguntas) | Recall@5 | Δ vs BM25 optimizado (p) | Fallo@5 |
+|---|---|---|---|
+| BM25 optimizado (referencia) | 0,581 | — | 33 % |
+| e5 solo (`multilingual-e5-small`) | 0,440 | −0,141 (0,003) | 46 % |
+| Híbrido BM25 + e5 | 0,581 | 0,000 (1,00) | 32 % |
+| BM25 + expansión | 0,727 | +0,146 (0,007) | 15 % |
+| **Expansión + e5** | **0,755** | **+0,174 (< 0,001)** | **12,5 %** |
+
+CV anidada en desarrollo: expansión 0,603 · expansión + e5 0,676 (supera a la expansión en 5 de 5 particiones). Configuración adoptada de forma provisional para el experimento con Llama: expansión + e5-small.
+
+## 12. Estructura del repositorio
 
 ```
 chatbot-cinematica-rag/
@@ -179,14 +193,14 @@ chatbot-cinematica-rag/
 ├── prompts/                ← plantillas versionadas del prompt pedagógico
 ├── src/                    ← código fuente (rag/: recuperación, enrutador, métricas, búsqueda densa y expansión)
 ├── evaluation/             ← protocolo, métricas y esquema de registro
-├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/)
-├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda
+├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/, embeddings_contextuales/)
+├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda, 07_embeddings_contextuales
 └── results/                ← resultados agregados (eda/: informe, figuras y tablas)
 ```
 
 Cada carpeta contiene su propio `README.md` con su propósito y su contenido previsto.
 
-## 12. Política de datos y ética
+## 13. Política de datos y ética
 
 - **Este repositorio no contiene datos personales de estudiantes.** Los registros de interacción se anonimizan y se almacenan fuera del repositorio.
 - **El corpus se publica completo:** son síntesis propias que citan sus fuentes (Lumbreras y Giancoli) sin reproducir su texto.
@@ -196,7 +210,7 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - Las claves de API se gestionan con variables de entorno (`.env`), nunca en el código.
 - El tratamiento de datos se ajusta a la Ley N.° 29733, Ley de Protección de Datos Personales (Perú).
 
-## 13. Hoja de ruta
+## 14. Hoja de ruta
 
 - [x] Proyecto de investigación (capítulos I–IV)
 - [x] Diseño reproducible del flujo experimental
@@ -211,6 +225,7 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - [ ] Experimento de generación: LLM solo vs LLM + RAG
 - [x] Optimización de hiperparámetros del buscador
 - [x] Otros algoritmos y arquitecturas del buscador (denso, híbrido y expansión supervisada)
+- [x] Embeddings contextuales (e5) y combinación con la expansión supervisada
 - [ ] Corpus v6: fichas nuevas, ejemplos resueltos y problemas de la academia
 - [ ] Implementación del prototipo (RAG + LLM + WhatsApp)
 - [ ] Evaluación técnica (desarrollo → validación → congelamiento → evaluación final)
@@ -218,6 +233,6 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - [ ] Intervención con estudiantes — ciclo 2027-I
 - [ ] Análisis de resultados e informe final
 
-## 14. Cómo citar
+## 15. Cómo citar
 
 > Rojas Zuta, E. D. (2026). *Desarrollo y evaluación de un chatbot educativo basado en IA generativa y RAG para reforzar el aprendizaje de cinemática preuniversitaria en una academia de Chachapoyas* [Proyecto de tesis de maestría]. Universidad Nacional de Ingeniería.
