@@ -13,3 +13,4 @@ nltk          # stemming Snowball en español (no requiere descargar datos)
 spacy>=3.8,<3.9 # embeddings de palabras en español (arquitectura de búsqueda)
 # Modelo de spaCy (se instala aparte, desde GitHub):
 # pip install https://github.com/explosion/spacy-models/releases/download/es_core_news_lg-3.8.0/es_core_news_lg-3.8.0-py3-none-any.whl
+# Embeddings contextuales (notebook 07, en Google Colab): pip install sentence-transformers
