@@ -1,0 +1,57 @@
+familia,cfg,fold1,fold2,fold3,fold4,fold5,recall5_cv,de_cv
+bm25_opt,{},0.6435,0.5429,0.5833,0.5429,0.5263,0.5678,0.0473
+denso_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos""}",0.4352,0.5333,0.4444,0.3143,0.3816,0.4218,0.0811
+denso_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado""}",0.5463,0.6762,0.5,0.3857,0.4211,0.5059,0.1144
+denso_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos""}",0.4398,0.5524,0.4167,0.4,0.3684,0.4355,0.0703
+denso_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado""}",0.5093,0.5952,0.4722,0.4714,0.3816,0.4859,0.0771
+denso_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos""}",0.2685,0.3524,0.2778,0.2143,0.2895,0.2805,0.0495
+denso_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado""}",0.4074,0.4143,0.4444,0.3,0.3816,0.3895,0.0548
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.3}",0.5741,0.619,0.4861,0.5286,0.4474,0.531,0.0682
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.6157,0.6333,0.5556,0.5286,0.5263,0.5719,0.0498
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.6435,0.5952,0.5972,0.5286,0.5263,0.5782,0.0502
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.6296,0.5429,0.5833,0.5429,0.5263,0.565,0.0418
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.3}",0.6435,0.6476,0.5139,0.5571,0.4474,0.5619,0.0858
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.6435,0.6619,0.625,0.5429,0.5395,0.6026,0.0575
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.6435,0.6238,0.5972,0.5429,0.5263,0.5867,0.0507
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.6296,0.5429,0.5833,0.5429,0.5395,0.5676,0.0391
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.3}",0.5602,0.6524,0.4861,0.5143,0.4868,0.54,0.0697
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.6157,0.6238,0.5417,0.5429,0.5263,0.5701,0.0459
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.6435,0.5667,0.5417,0.5571,0.5263,0.5671,0.0454
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.6296,0.5429,0.5833,0.5571,0.5132,0.5652,0.044
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.3}",0.6296,0.6667,0.5556,0.5143,0.5,0.5732,0.0726
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.6435,0.6381,0.5556,0.5571,0.5395,0.5868,0.0499
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.6435,0.5857,0.5694,0.5571,0.5263,0.5764,0.0434
+hibrido_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.6296,0.5429,0.5833,0.5571,0.5263,0.5679,0.0404
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.3}",0.4722,0.4952,0.5,0.4286,0.4474,0.4687,0.0307
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.5556,0.581,0.5,0.5143,0.5132,0.5328,0.0341
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.6019,0.5524,0.5556,0.5429,0.5526,0.5611,0.0233
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.6296,0.5143,0.5833,0.5429,0.5263,0.5593,0.0472
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.3}",0.5417,0.6095,0.5694,0.4571,0.4737,0.5303,0.0642
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.6111,0.6238,0.625,0.5143,0.5132,0.5775,0.0585
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.6435,0.5714,0.5694,0.5571,0.5526,0.5788,0.037
+hibrido_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.6296,0.5286,0.5833,0.5429,0.5395,0.5648,0.0418
+expansion,{},0.5741,0.619,0.6111,0.6429,0.5658,0.6026,0.0321
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.3}",0.6852,0.7,0.5556,0.5714,0.4079,0.584,0.118
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.6806,0.7762,0.625,0.6429,0.5263,0.6502,0.0906
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.6574,0.8048,0.6667,0.6714,0.5789,0.6758,0.0813
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.6435,0.6476,0.6111,0.6429,0.5658,0.6222,0.0348
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.3}",0.6574,0.7286,0.625,0.6286,0.4079,0.6095,0.1201
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.6806,0.7619,0.6389,0.6429,0.5658,0.658,0.0714
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.6574,0.8048,0.6528,0.6714,0.5789,0.6731,0.0819
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-small"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.6435,0.6762,0.6111,0.6429,0.5658,0.6279,0.0417
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.3}",0.5926,0.6905,0.5417,0.5571,0.4868,0.5737,0.0756
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.6065,0.7476,0.6111,0.6571,0.5395,0.6324,0.0769
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.6481,0.7619,0.6528,0.6571,0.5789,0.6598,0.0655
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.6157,0.6476,0.6389,0.6286,0.5658,0.6193,0.0322
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.3}",0.6065,0.719,0.5417,0.6,0.5,0.5934,0.0828
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.6065,0.7619,0.625,0.6571,0.5395,0.638,0.0815
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.6481,0.7619,0.625,0.6857,0.5658,0.6573,0.0729
+expansion_ctx,"{""modelo"": ""intfloat/multilingual-e5-base"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.6157,0.6476,0.6389,0.6286,0.5658,0.6193,0.0322
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.3}",0.5602,0.5333,0.5694,0.4286,0.4737,0.513,0.0602
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.5}",0.6157,0.6762,0.6667,0.5571,0.5658,0.6163,0.0552
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.7}",0.6574,0.719,0.6111,0.6571,0.6184,0.6526,0.0429
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""completos"", ""alpha"": 0.9}",0.588,0.6476,0.6389,0.6286,0.5921,0.619,0.0274
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.3}",0.5741,0.6048,0.5556,0.4571,0.5132,0.5409,0.0574
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.5}",0.6435,0.6905,0.6667,0.5857,0.5789,0.6331,0.0493
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.7}",0.6852,0.719,0.625,0.6571,0.5921,0.6557,0.0497
+expansion_ctx,"{""modelo"": ""sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"", ""ejemplos"": ""sin_enunciado"", ""alpha"": 0.9}",0.6019,0.6476,0.6528,0.6286,0.5921,0.6246,0.027

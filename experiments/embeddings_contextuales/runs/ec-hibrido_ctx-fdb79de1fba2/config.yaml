@@ -1,0 +1,19 @@
+experimento: embeddings-contextuales
+candidata: hibrido_ctx
+modelo: intfloat/multilingual-e5-small
+ejemplos: sin_enunciado
+alpha: 0.5
+bm25_base:
+  preprocesamiento: raices
+  k1: 4.0
+  b: 0.1
+  peso_titulo: 2
+  ejemplos: sin_enunciado
+corpus: v5.1
+k_contexto: 5
+k_max: 10
+semilla: 20261015
+bateria_fuente: completa (privada)
+particion_evaluada: validacion
+seleccion: CV de 5 particiones en desarrollo
+prueba_local: false
