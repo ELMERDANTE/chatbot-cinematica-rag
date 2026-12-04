@@ -138,8 +138,9 @@ class Plantilla:
 def interpretar(texto: str) -> tuple[dict, bool]:
     """JSON del tutor a partir del texto del LLM (tolera ```json … ``` y texto alrededor).
 
-    Devuelve (respuesta normalizada, formato_ok). Si no hay JSON válido, la consulta cuenta como
-    respuesta sin alternativa (no se descarta: el formato es parte de lo que se evalúa).
+    Devuelve (respuesta normalizada, formato_ok). formato_ok = False si el JSON no sigue exactamente la
+    plantilla (aunque se haya podido recuperar el contenido). Si no hay JSON legible (p. ej., respuesta
+    truncada), la consulta cuenta como respuesta sin alternativa: no se descarta.
     """
     ok, d = True, None
     # Llama a veces escribe el carácter de control DEL (U+007F) donde quiere el punto de multiplicación «·»
@@ -155,7 +156,17 @@ def interpretar(texto: str) -> tuple[dict, bool]:
             d = None
     if not isinstance(d, dict):
         return dict(decision="responder", solucion_interna="", alternativa=None, mensaje_estudiante=texto or "", fuentes=[]), False
-    decision = str(d.get("decision", "")).strip().lower()
+    # Llama a veces envuelve cada valor en una lista: {"decision": ["responder"], "alternativa": ["B"], …}.
+    # Es JSON válido con otra forma: se recupera el contenido y se marca formato_ok = False.
+    def plano(v):
+        nonlocal ok
+        if isinstance(v, list):
+            ok = False
+            v = " ".join(str(e) for e in v if e is not None) if v else None
+        return v
+    for campo in ("decision", "solucion_interna", "alternativa", "mensaje_estudiante"):
+        d[campo] = plano(d.get(campo))
+    decision = str(d.get("decision") or "").strip().lower()
     if decision not in ("responder", "abstener"):
         ok, decision = False, "abstener" if decision.startswith("abst") else "responder"
     alt = d.get("alternativa")
@@ -165,8 +176,8 @@ def interpretar(texto: str) -> tuple[dict, bool]:
     fuentes = d.get("fuentes") or []
     if not isinstance(fuentes, list):
         ok, fuentes = False, [fuentes]
-    return dict(decision=decision, solucion_interna=str(d.get("solucion_interna", "")).replace("\x7f", "·"), alternativa=alt,
-                mensaje_estudiante=str(d.get("mensaje_estudiante", "")).replace("\x7f", "·"), fuentes=[str(f).strip("[] ") for f in fuentes]), ok
+    return dict(decision=decision, solucion_interna=str(d.get("solucion_interna") or "").replace("\x7f", "·"), alternativa=alt,
+                mensaje_estudiante=str(d.get("mensaje_estudiante") or "").replace("\x7f", "·"), fuentes=[str(f).strip("[] ") for f in fuentes]), ok
 
 
 # ---------------------------------------------------------------- clientes LLM

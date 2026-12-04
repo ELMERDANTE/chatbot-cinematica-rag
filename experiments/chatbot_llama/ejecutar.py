@@ -46,7 +46,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ / "src"))
 from rag.chatbot import (ALPHA, BM25_CFG, DENSO_CFG, K_CONTEXTO, MAX_TOKENS, Chatbot, ClienteLLM, ClienteSimulado,  # noqa: E402
-                         CodificadorE5, CodificadorPrueba, Plantilla, Recuperador, formatear_consulta)
+                         CodificadorE5, CodificadorPrueba, Plantilla, Recuperador, formatear_consulta, interpretar)
 from rag.expansion import filtrar  # noqa: E402
 from rag.metricas import diferencia_pareada, ic_bootstrap, recall_at  # noqa: E402
 
@@ -138,7 +138,10 @@ def main():
     cache = {}
     if cache_ruta.exists():
         for l in open(cache_ruta, encoding="utf-8"):
-            x = json.loads(l); cache[x["modelo"], x["condicion"], x["consulta_id"]] = x
+            x = json.loads(l)
+            # Se vuelve a interpretar el texto crudo con el lector vigente: corregir el lector no requiere volver a llamar a la API
+            x["respuesta"], x["formato_ok"] = interpretar(x["texto"])
+            cache[x["modelo"], x["condicion"], x["consulta_id"]] = x
     lock = threading.Lock()
     tareas = [(m, c, r) for m in args.modelos for c in CONDICIONES for r in preg.itertuples()
               if (m, c, r.id) not in cache]
