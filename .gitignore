@@ -32,3 +32,5 @@ venv/
 # --- Sistema ---
 .DS_Store
 Thumbs.db
+# --- Chatbot con Llama: respuestas completas y hojas de revisión (contienen textos protegidos) ---
+experiments/chatbot_llama/privado*/
