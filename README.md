@@ -174,7 +174,13 @@ Detalle: [`experiments/embeddings_contextuales/`](experiments/embeddings_context
 
 CV anidada en desarrollo: expansión 0,603 · expansión + e5 0,676 (supera a la expansión en 5 de 5 particiones). Configuración adoptada de forma provisional para el experimento con Llama: expansión + e5-small.
 
-## 12. Estructura del repositorio
+## 12. Chatbot completo con Llama (con RAG frente a sin RAG)
+
+Detalle: [`experiments/chatbot_llama/`](experiments/chatbot_llama/README.md) · notebook (Google Colab): [`notebooks/08_chatbot_llama.ipynb`](notebooks/08_chatbot_llama.ipynb) · código del chatbot: [`src/rag/chatbot.py`](src/rag/chatbot.py).
+
+Flujo: consulta → buscador adoptado (BM25 + expansión supervisada + `multilingual-e5-small`, α = 0,7, k = 5) → plantilla [`prompts/tutor_v0.2.txt`](prompts/tutor_v0.2.txt) → Llama vía OpenRouter. Diseño 2 × 2 pareado sobre las 80 preguntas de validación: con/sin RAG × Llama 3.3 70B / Llama 3.1 8B. Medidas: exactitud (alternativa interna frente a la clave), abstención correcta e indebida, formato, fuentes válidas, tokens, latencia y costo; McNemar exacto e IC 95 % bootstrap. Resultados: pendientes de la ejecución en Colab.
+
+## 13. Estructura del repositorio
 
 ```
 chatbot-cinematica-rag/
@@ -191,16 +197,16 @@ chatbot-cinematica-rag/
 │   ├── bateria/            ← batería v4: versión pública, metadatos y registro de verificación
 │   └── eda/                ← inventario de fuentes revisadas
 ├── prompts/                ← plantillas versionadas del prompt pedagógico
-├── src/                    ← código fuente (rag/: recuperación, enrutador, métricas, búsqueda densa y expansión)
+├── src/                    ← código fuente (rag/: recuperación, enrutador, métricas, búsqueda densa, expansión y chatbot completo)
 ├── evaluation/             ← protocolo, métricas y esquema de registro
-├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/, embeddings_contextuales/)
-├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda, 07_embeddings_contextuales
+├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/, embeddings_contextuales/, chatbot_llama/)
+├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda, 07_embeddings_contextuales, 08_chatbot_llama
 └── results/                ← resultados agregados (eda/: informe, figuras y tablas)
 ```
 
 Cada carpeta contiene su propio `README.md` con su propósito y su contenido previsto.
 
-## 13. Política de datos y ética
+## 14. Política de datos y ética
 
 - **Este repositorio no contiene datos personales de estudiantes.** Los registros de interacción se anonimizan y se almacenan fuera del repositorio.
 - **El corpus se publica completo:** son síntesis propias que citan sus fuentes (Lumbreras y Giancoli) sin reproducir su texto.
@@ -210,7 +216,7 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - Las claves de API se gestionan con variables de entorno (`.env`), nunca en el código.
 - El tratamiento de datos se ajusta a la Ley N.° 29733, Ley de Protección de Datos Personales (Perú).
 
-## 14. Hoja de ruta
+## 15. Hoja de ruta
 
 - [x] Proyecto de investigación (capítulos I–IV)
 - [x] Diseño reproducible del flujo experimental
@@ -233,6 +239,6 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - [ ] Intervención con estudiantes — ciclo 2027-I
 - [ ] Análisis de resultados e informe final
 
-## 15. Cómo citar
+## 16. Cómo citar
 
 > Rojas Zuta, E. D. (2026). *Desarrollo y evaluación de un chatbot educativo basado en IA generativa y RAG para reforzar el aprendizaje de cinemática preuniversitaria en una academia de Chachapoyas* [Proyecto de tesis de maestría]. Universidad Nacional de Ingeniería.
