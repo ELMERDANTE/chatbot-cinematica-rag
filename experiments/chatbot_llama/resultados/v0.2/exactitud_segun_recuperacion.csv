@@ -1,0 +1,5 @@
+modelo,recupero,n,exactitud
+llama-70b,no recuperó,12,0.6667
+llama-70b,recuperó ficha relevante,60,0.6667
+llama-8b,no recuperó,12,0.25
+llama-8b,recuperó ficha relevante,60,0.4167

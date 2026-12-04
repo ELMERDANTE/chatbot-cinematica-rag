@@ -35,7 +35,7 @@ def exactitud():
             ax.text(x, hi + 0.02, f"{r.exactitud:.2f}", ha="center", fontsize=9)
     ax.set_xticks(range(len(modelos))); ax.set_xticklabels([NOMBRE[m] for m in modelos])
     ax.set_ylim(0, 1.05); ax.set_ylabel("Exactitud (preguntas respondibles)")
-    ax.set_title("Exactitud con y sin RAG en validación, con IC 95 % bootstrap", pad=10); ax.legend(loc="upper left")
+    ax.set_title("Exactitud con y sin RAG en validación, con IC 95 % bootstrap", pad=10); ax.legend(loc="upper right")
     fig.savefig(R / "exactitud_rag.png"); plt.close(fig)
 
 

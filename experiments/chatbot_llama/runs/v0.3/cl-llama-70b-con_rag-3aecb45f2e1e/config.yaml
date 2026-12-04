@@ -1,0 +1,24 @@
+experimento: chatbot-llama
+etapa: validacion
+modelo: meta-llama/llama-3.3-70b-instruct
+condicion: con_rag
+plantilla: tutor_v0.3
+temperatura: 0.0
+max_tokens: 2000
+buscador:
+  bm25:
+    k1: 4.0
+    b: 0.1
+    peso_titulo: 2
+    ejemplos: sin_enunciado
+  denso:
+    modelo: intfloat/multilingual-e5-small
+    ejemplos: completos
+  alpha: 0.7
+  expansion_umbral_jaccard: 0.45
+  expansion_preguntas: 151
+k_contexto: 5
+corpus: v5.1
+semilla: 20261015
+bateria_fuente: completa (privada)
+modo: api

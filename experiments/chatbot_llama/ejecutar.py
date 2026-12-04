@@ -32,6 +32,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import threading
@@ -108,6 +109,8 @@ def main():
     # Cada versión de la plantilla tiene sus propias carpetas: no se mezclan ni se sobrescriben corridas
     R, PRIV = DIR / f"resultados{sufijo}" / args.plantilla, DIR / f"privado{sufijo}" / args.plantilla
     RUNS = DIR / (f"runs{sufijo}" if etapa == "validacion" else f"runs_{etapa}{sufijo}") / args.plantilla
+    if etapa == "piloto":
+        RUNS = RUNS / clave_etapa   # pilotos de distinto tamaño pueden tener la misma configuración
     for d in (R, PRIV, RUNS):
         d.mkdir(parents=True, exist_ok=True)
 
@@ -272,10 +275,25 @@ def main():
     print(f"Costo total: US$ {pc.costo_usd.sum():.4f}")
 
 
+FUENTE_ID = re.compile(r"\s*\[?CIN-[A-Z]+-[A-Z]\d+\]?")
+FUENTE_INICIO = re.compile(r"\b(?:[Ee]n|[Ss]eg[uú]n|[Dd]e acuerdo con)\s*\[?CIN-[A-Z]+-[A-Z]\d+\]?\s*,?\s*(\w)")
+
+
+def quitar_ids(t: str) -> str:
+    """Quita los identificadores de fichas sin dejar frases rotas («Según [CIN-…], la…» → «La…»)."""
+    t = FUENTE_INICIO.sub(lambda m: m.group(1).upper(), t)
+    return re.sub(r"\s+([,.;:?])", r"\1", FUENTE_ID.sub("", t)).strip()
+MENCIONA_FUENTE = re.compile(r"CIN-[A-Z]+-[A-Z]\d+|contexto proporcionado|seg[uú]n el contexto|en el contexto \[|"
+                             r"informaci[oó]n proporcionada|material proporcionado|la ficha", re.I)
+
+
 def hoja_ciega(pc, cache, preg, ruta_hoja, ruta_clave, todas: bool):
     """Hoja para la rúbrica experta: el revisor no sabe si la respuesta es con o sin RAG (orden y etiquetas al azar).
 
     Solo el modelo principal (70B). Validación: muestra estratificada de N_REVISION preguntas respondibles.
+    El revisor evalúa lo que vería el estudiante (mensaje_estudiante); se quitan los identificadores de fichas
+    ([CIN-…]) para no delatar la condición. Las respuestas que aun así mencionan el material («según el
+    contexto…») quedan marcadas en la clave (menciona_fuente) para un análisis de sensibilidad sin ellas.
     """
     m = "llama-70b" if "llama-70b" in set(pc.modelo) else pc.modelo.iloc[0]
     ids = sorted(pc[pc.modelo == m].consulta_id.unique())
@@ -292,11 +310,12 @@ def hoja_ciega(pc, cache, preg, ruta_hoja, ruta_clave, todas: bool):
                 continue
             d = cache[m, c, qid]["respuesta"]
             alt = P.loc[qid, "alternativas"]
+            msj = d["mensaje_estudiante"]
             H.append(dict(item=f"{qid}-{etiqueta}", consulta=formatear_consulta(P.loc[qid, "enunciado"], alt if isinstance(alt, dict) else None),
-                          clave=P.loc[qid, "clave"], mensaje_estudiante=d["mensaje_estudiante"], solucion_interna=d["solucion_interna"],
+                          clave=P.loc[qid, "clave"], mensaje_estudiante=quitar_ids(msj),
                           correcta_0_1="", afirmaciones_totales="", afirmaciones_no_sustentadas="", calidad_socratica_1_5="",
                           observaciones=""))
-            K.append(dict(item=f"{qid}-{etiqueta}", condicion=c, modelo=m))
+            K.append(dict(item=f"{qid}-{etiqueta}", condicion=c, modelo=m, menciona_fuente=bool(MENCIONA_FUENTE.search(msj))))
     pd.DataFrame(H).to_csv(ruta_hoja, index=False, encoding="utf-8-sig")
     pd.DataFrame(K).to_csv(ruta_clave, index=False)
 

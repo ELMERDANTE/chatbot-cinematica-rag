@@ -1,0 +1,5 @@
+comparacion,exactitud_a,exactitud_b,diferencia,ic95,p_bootstrap,solo_b_acierta,solo_a_acierta,p_mcnemar
+llama-70b: con RAG − sin RAG,0.7917,0.7083,-0.0833,[-0.208; +0.028],0.2096,7,13,0.2632
+llama-8b: con RAG − sin RAG,0.4028,0.3889,-0.0139,[-0.139; +0.111],0.9012,10,11,1.0
+con_rag: 70B − 8B,0.3889,0.7083,0.3194,[+0.208; +0.431],0.0,23,0,0.0
+sin_rag: 70B − 8B,0.4028,0.7917,0.3889,[+0.264; +0.514],0.0,30,2,0.0

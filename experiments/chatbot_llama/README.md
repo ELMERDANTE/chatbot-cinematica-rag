@@ -45,7 +45,7 @@ Temperatura 0, máximo 2000 tokens de salida (en el piloto, 900 cortó 3 de 24 r
 | Fuentes válidas | todas las fuentes citadas estaban en el contexto entregado (solo con RAG) |
 | Operación | tokens de entrada y salida, latencia p50 y p95, costo por consulta y por 1000 consultas |
 
-Comparaciones pareadas sobre las mismas preguntas: diferencia de exactitud con IC 95 % bootstrap y prueba exacta de McNemar (con RAG − sin RAG en cada modelo; 70B − 8B en cada condición). La rúbrica experta (afirmaciones no sustentadas y calidad socrática) se aplica a ciegas con `privado/hoja_revision_ciega.csv`: 30 preguntas del modelo principal, cada una con sus dos respuestas en orden al azar; la correspondencia está en `privado/clave_revision.csv`.
+Comparaciones pareadas sobre las mismas preguntas: diferencia de exactitud con IC 95 % bootstrap y prueba exacta de McNemar (con RAG − sin RAG en cada modelo; 70B − 8B en cada condición). La rúbrica experta (afirmaciones no sustentadas y calidad socrática) se aplica a ciegas con `privado/<versión>/hoja_revision_ciega.csv`: 30 preguntas del modelo principal, cada una con sus dos respuestas en orden al azar; la correspondencia está en `privado/<versión>/clave_revision.csv`.
 
 ## Archivos
 
@@ -60,7 +60,43 @@ Comparaciones pareadas sobre las mismas preguntas: diferencia de exactitud con I
 
 ## Resultados
 
-Pendientes de la ejecución en Colab.
+### Historia de las corridas
+
+| Corrida | Datos | Llama 70B con RAG | Llama 70B sin RAG | Hallazgo |
+|---|---|---|---|---|
+| 1 · plantilla v0.2, lector original | validación (72) | 0,667 | 0,792 | con RAG el modelo detenía la solución interna antes de calcular; el lector perdía las respuestas con valores entre corchetes (`["B"]`) |
+| 1 recalificada · v0.2, lector corregido (sin nuevas llamadas) | validación (72) | 0,708 | 0,792 | el lector explica 3 de las 9 preguntas de diferencia; el resto, la plantilla |
+| Comprobación v0.2 frente a v0.3, lector corregido | desarrollo (30, excluidas del índice) | 0,800 → 0,867 | 0,867 → 0,867 | la brecha desaparece con v0.3 |
+| 2 · plantilla v0.3, lector corregido (**vigente**) | validación (72) | **0,847** | **0,875** | ver tablas siguientes |
+
+Cada versión de la plantilla tiene su carpeta en `resultados/`, `runs/` y `runs_piloto/` (esta última, por tamaño del piloto). La corrida 1 está en `resultados/v0.2/` tal como se calificó entonces; su recalificación con el lector corregido, en `resultados/v0.2/recalificacion_lector_corregido_*.csv`. La recalificación lee las respuestas guardadas: no vuelve a consultar al modelo.
+
+### Corrida 2 (v0.3): validación, 72 respondibles + 8 fuera de alcance
+
+| Modelo | Condición | Exactitud [IC 95 %] | Teoría (18) | Práctica (54) | Abstención correcta (8) | Formato estricto | Fuentes válidas | Latencia p50 / p95 (s) | US$ por 1000 consultas |
+|---|---|---|---|---|---|---|---|---|---|
+| Llama 3.3 70B | con RAG | 0,847 [0,764; 0,931] | 1,000 | 0,796 | 7 de 8 | 0,962 | 1,000 | 3,9 / 15,3 | 1,09 |
+| Llama 3.3 70B | sin RAG | 0,875 [0,806; 0,944] | 1,000 | 0,833 | 2 de 8 | 0,888 | — | 4,2 / 22,0 | 0,52 |
+| Llama 3.1 8B | con RAG | 0,542 [0,431; 0,653] | 0,889 | 0,426 | 3 de 8 | 0,900 | 1,000 | 0,6 / 29,0 | 0,09 |
+| Llama 3.1 8B | sin RAG | 0,542 [0,431; 0,667] | 0,667 | 0,500 | 2 de 8 | 0,900 | — | 0,8 / 19,8 | 0,06 |
+
+Abstención indebida (abstenerse en una pregunta respondible): 0 en las cuatro celdas.
+
+| Comparación pareada (72 preguntas) | Diferencia [IC 95 %] | Solo B acierta / solo A acierta | p McNemar |
+|---|---|---|---|
+| 70B: con RAG − sin RAG | −0,028 [−0,111; +0,042] | 3 / 5 | 0,727 |
+| 8B: con RAG − sin RAG | 0,000 [−0,125; +0,125] | 11 / 11 | 1,000 |
+| con RAG: 70B − 8B | +0,306 [+0,194; +0,417] | 22 / 0 | < 0,001 |
+| sin RAG: 70B − 8B | +0,333 [+0,208; +0,458] | 27 / 3 | < 0,001 |
+
+| Con RAG: exactitud según la recuperación | Recuperó ficha relevante (60) | No recuperó (12) |
+|---|---|---|
+| Llama 3.3 70B | 0,850 | 0,833 |
+| Llama 3.1 8B | 0,583 | 0,333 |
+
+Costo total de la corrida 2: US$ 0,14. Verificación de fugas: `todo_ok: true`. Figuras: `resultados/v0.3/exactitud_rag.png`, `resultados/v0.3/costo_vs_exactitud.png`.
+
+Pendiente: rúbrica experta a ciegas (`privado/v0.3/hoja_revision_ciega.csv`: 30 preguntas × 2 respuestas del 70B). El revisor ve solo el mensaje al estudiante, sin los identificadores de fichas; la clave marca con `menciona_fuente` las respuestas que aun así aluden al material (3 de 30 con RAG), para repetir el análisis sin ellas.
 
 ## Interpretación
 

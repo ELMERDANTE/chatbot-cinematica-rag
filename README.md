@@ -178,7 +178,16 @@ CV anidada en desarrollo: expansión 0,603 · expansión + e5 0,676 (supera a la
 
 Detalle: [`experiments/chatbot_llama/`](experiments/chatbot_llama/README.md) · notebook (Google Colab): [`notebooks/08_chatbot_llama.ipynb`](notebooks/08_chatbot_llama.ipynb) · código del chatbot: [`src/rag/chatbot.py`](src/rag/chatbot.py).
 
-Flujo: consulta → buscador adoptado (BM25 + expansión supervisada + `multilingual-e5-small`, α = 0,7, k = 5) → plantilla [`prompts/tutor_v0.2.txt`](prompts/tutor_v0.2.txt) → Llama vía OpenRouter. Diseño 2 × 2 pareado sobre las 80 preguntas de validación: con/sin RAG × Llama 3.3 70B / Llama 3.1 8B. Medidas: exactitud (alternativa interna frente a la clave), abstención correcta e indebida, formato, fuentes válidas, tokens, latencia y costo; McNemar exacto e IC 95 % bootstrap. Resultados: pendientes de la ejecución en Colab.
+Flujo: consulta → buscador adoptado (BM25 + expansión supervisada + `multilingual-e5-small`, α = 0,7, k = 5) → plantilla [`prompts/tutor_v0.2.txt`](prompts/tutor_v0.2.txt) → Llama vía OpenRouter. Diseño 2 × 2 pareado sobre las 80 preguntas de validación: con/sin RAG × Llama 3.3 70B / Llama 3.1 8B. Medidas: exactitud (alternativa interna frente a la clave), abstención correcta e indebida, formato, fuentes válidas, tokens, latencia y costo; McNemar exacto e IC 95 % bootstrap.
+
+| Validación (72 respondibles + 8 fuera de alcance), plantilla v0.3 | Exactitud [IC 95 %] | Abstención correcta | US$ / 1000 consultas |
+|---|---|---|---|
+| Llama 3.3 70B con RAG | 0,847 [0,764; 0,931] | 7 de 8 | 1,09 |
+| Llama 3.3 70B sin RAG | 0,875 [0,806; 0,944] | 2 de 8 | 0,52 |
+| Llama 3.1 8B con RAG | 0,542 [0,431; 0,653] | 3 de 8 | 0,09 |
+| Llama 3.1 8B sin RAG | 0,542 [0,431; 0,667] | 2 de 8 | 0,06 |
+
+70B, con RAG − sin RAG: −0,028 [−0,111; +0,042], McNemar p = 0,73. Historia de las corridas (v0.2 → v0.3) y tablas completas en el README del experimento. Pendiente: rúbrica experta a ciegas.
 
 ## 13. Estructura del repositorio
 

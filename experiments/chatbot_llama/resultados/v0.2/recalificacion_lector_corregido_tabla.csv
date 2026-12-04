@@ -1,0 +1,5 @@
+modelo,condicion,n,exactitud,ic95,exactitud_teoria,exactitud_practica,abstencion_indebida,abstencion_correcta,formato_ok
+llama-70b,con_rag,80,0.7083,[0.611; 0.819],1.0,0.6111,0.0,0.75,0.95
+llama-70b,sin_rag,80,0.7917,[0.694; 0.875],1.0,0.7222,0.0,0.25,0.975
+llama-8b,con_rag,80,0.3889,[0.278; 0.500],0.8889,0.2222,0.0,0.625,0.9875
+llama-8b,sin_rag,80,0.4028,[0.305; 0.514],0.6111,0.3333,0.0,0.0,0.9625
