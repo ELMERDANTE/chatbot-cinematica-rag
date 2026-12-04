@@ -13,7 +13,16 @@ consulta del estudiante
   → mensaje al estudiante + fuentes citadas
 ```
 
-La condición sin RAG usa el mismo modelo y la plantilla `prompts/tutor_v0.2_sin_rag.txt` (sin el bloque CONTEXTO ni la regla 1). La versión 0.2 solo agrega, respecto de la 0.1, el campo interno `alternativa` para calificar automáticamente.
+La condición sin RAG usa el mismo modelo y la plantilla `_sin_rag` de la misma versión (sin el bloque CONTEXTO ni la regla 1). La versión vigente es v0.3 (`prompts/tutor_v0.3.txt`).
+
+### Versiones de la plantilla
+
+| Versión | Cambio | Motivo |
+|---|---|---|
+| v0.2 | agrega el campo interno `alternativa` a v0.1 | calificar automáticamente |
+| v0.3 | la regla «no des el valor final» se aplica solo al mensaje al estudiante; la solución interna debe ser completa | en la primera corrida de validación (v0.2), con RAG el modelo detenía su solución interna antes de calcular y elegía la alternativa sin resolver |
+
+Cada versión guarda sus resultados en su propia carpeta (`resultados/v0.2/`, `resultados/v0.3/`, …); ninguna corrida se borra. El cambio de v0.2 a v0.3 se comprobó primero en 30 preguntas de desarrollo (excluidas del índice de expansión), no en validación.
 
 ## Diseño
 
@@ -45,9 +54,9 @@ Comparaciones pareadas sobre las mismas preguntas: diferencia de exactitud con I
 | `ejecutar.py` | corrida principal, piloto (`--piloto n`), cuestionario del docente (`--docente archivo.csv`) y prueba sin API (`--simulado`) |
 | `graficar.py` | `exactitud_rag.png`, `costo_vs_exactitud.png` |
 | `verificar_fugas.py` | solo validación, evaluación final intacta, sin textos protegidos fuera de `privado/`, expansión filtrada y sin claves de API |
-| `resultados/` | `tabla_principal.csv`, `comparaciones.csv`, `exactitud_segun_recuperacion.csv`, `por_consulta_*.csv`, `resumen.json`, `verificacion_fugas.json` |
-| `runs/` | `config.yaml` y `log.jsonl` por modelo y condición (esquema de `evaluation/log_schema.json`; sin textos protegidos) |
-| `privado/` | respuestas completas y hojas de revisión. **No se sube a GitHub** |
+| `resultados/<versión>/` | `tabla_principal.csv`, `comparaciones.csv`, `exactitud_segun_recuperacion.csv`, `por_consulta_*.csv`, `resumen.json`, `verificacion_fugas.json` |
+| `runs/<versión>/` | `config.yaml` y `log.jsonl` por modelo y condición (esquema de `evaluation/log_schema.json`; sin textos protegidos) |
+| `privado/` | respuestas completas y hojas de revisión, por versión. **No se sube a GitHub** |
 
 ## Resultados
 

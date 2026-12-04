@@ -7,7 +7,7 @@ Comprueba que:
   4. la expansión del buscador usó solo preguntas de desarrollo con Jaccard ≤ 0,45 frente a todo lo demás;
   5. ningún archivo publicable contiene una clave de API.
 
-Uso: python experiments/chatbot_llama/verificar_fugas.py [--simulado] → resultados/verificacion_fugas.json
+Uso: python experiments/chatbot_llama/verificar_fugas.py [--simulado] [--plantilla v0.3] → resultados/verificacion_fugas.json
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ sys.path.insert(0, str(RAIZ / "src"))
 from rag.expansion import jaccard, palabras_jaccard  # noqa: E402
 
 SIM = "_simulado" if "--simulado" in sys.argv else ""
+PLANTILLA = sys.argv[sys.argv.index("--plantilla") + 1] if "--plantilla" in sys.argv else "v0.3"
 
 
 def normalizar(t: str) -> str:
@@ -52,10 +53,10 @@ def main() -> None:
     privada = RAIZ / "data/bateria/privado/bateria_v4_completa.jsonl"
     ruta = privada if privada.exists() else RAIZ / "data/bateria/bateria_v4_publica.jsonl"
     bat = pd.DataFrame([json.loads(l) for l in open(ruta, encoding="utf-8")])
-    R = DIR / f"resultados{SIM}"
+    R = DIR / f"resultados{SIM}" / PLANTILLA
     res = {"bateria_usada": "completa (privada)" if ruta == privada else "pública"}
     part = bat.set_index("id").particion
-    logs = [json.loads(l) for f in (DIR / f"runs{SIM}").glob("*/log.jsonl") for l in open(f, encoding="utf-8")]
+    logs = [json.loads(l) for f in (DIR / f"runs{SIM}" / PLANTILLA).glob("*/log.jsonl") for l in open(f, encoding="utf-8")]
     cuenta = pd.Series([part[x["consulta_id"]] for x in logs]).value_counts().to_dict()
     res["1_logs_solo_validacion"] = dict(consultas_por_particion=cuenta, ok=set(cuenta) == {"validacion"})
     resumen = json.load(open(R / "resumen.json", encoding="utf-8"))

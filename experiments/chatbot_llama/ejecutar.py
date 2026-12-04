@@ -1,7 +1,7 @@
 """Último sprint: el chatbot completo con Llama, CON RAG frente a SIN RAG.
 
 Diseño (factorial 2 × 2, mismas preguntas en todas las celdas, pareado):
-  - condición : con RAG (buscador adoptado + tutor_v0.2) / sin RAG (mismo LLM, tutor_v0.2_sin_rag)
+  - condición : con RAG (buscador adoptado + tutor_vX) / sin RAG (mismo LLM, tutor_vX_sin_rag); X = --plantilla
   - modelo    : Llama 3.3 70B (principal) / Llama 3.1 8B (barato)
   - preguntas : partición de VALIDACIÓN completa (72 respondibles de alternativas + 8 fuera de alcance).
                 La evaluación final no se toca. Desarrollo no sirve aquí: sus preguntas están dentro del
@@ -53,6 +53,7 @@ from rag.metricas import diferencia_pareada, ic_bootstrap, recall_at  # noqa: E4
 SEMILLA, UMBRAL = 20261015, 0.45
 MODELOS = {"llama-70b": "meta-llama/llama-3.3-70b-instruct", "llama-8b": "meta-llama/llama-3.1-8b-instruct"}
 CONDICIONES = ("con_rag", "sin_rag")
+PLANTILLA = "v0.3"        # vigente; v0.2 se conserva como primera corrida (ver README)
 N_REVISION = 30           # preguntas de validación que van a la hoja de revisión ciega (modelo principal)
 HILOS = 4
 
@@ -68,7 +69,7 @@ def cargar_bateria():
     return bat[bat.enunciado.fillna("").ne("")].reset_index(drop=True), publicable, fuente
 
 
-def construir(bat: pd.DataFrame, excluir=(), simulado: bool = False):
+def construir(bat: pd.DataFrame, excluir=(), simulado: bool = False, plantilla: str = PLANTILLA):
     """Chatbot completo. Buscador: expansión con preguntas de desarrollo (sin las de `excluir`) filtradas con
     Jaccard ≤ 0,45 frente a todo lo que no es entrenamiento. Devuelve (chatbot, preguntas usadas, jaccard máx.)."""
     corpus = [json.loads(l) for l in open(RAIZ / "data/corpus/processed/corpus_v5_1.jsonl", encoding="utf-8")]
@@ -77,8 +78,8 @@ def construir(bat: pd.DataFrame, excluir=(), simulado: bool = False):
     usar, jmax = filtrar(entren, bat[~bat.id.isin(entren.id)], UMBRAL)
     cod = CodificadorPrueba() if simulado else CodificadorE5(DENSO_CFG["modelo"])
     cliente = ClienteSimulado() if simulado else ClienteLLM()
-    bot = Chatbot(Recuperador(corpus, usar, cod, ALPHA), Plantilla(RAIZ / "prompts/tutor_v0.2.txt"),
-                  Plantilla(RAIZ / "prompts/tutor_v0.2_sin_rag.txt"), cliente)
+    bot = Chatbot(Recuperador(corpus, usar, cod, ALPHA), Plantilla(RAIZ / f"prompts/tutor_{plantilla}.txt"),
+                  Plantilla(RAIZ / f"prompts/tutor_{plantilla}_sin_rag.txt"), cliente)
     return bot, usar, jmax
 
 
@@ -97,12 +98,16 @@ def main():
     ap.add_argument("--docente", type=str, default=None, help="CSV con columnas id,consulta (cuestionario del docente)")
     ap.add_argument("--modelos", nargs="+", default=list(MODELOS), choices=list(MODELOS))
     ap.add_argument("--hilos", type=int, default=HILOS)
+    ap.add_argument("--plantilla", default=PLANTILLA, help="versión de la plantilla del tutor (v0.2, v0.3, …)")
     args = ap.parse_args()
     modo = "simulado" if args.simulado else "api"
     etapa = "docente" if args.docente else "piloto" if args.piloto else "validacion"
+    # Pilotos de distinto tamaño usan índices distintos (excluyen sus propias preguntas): no comparten caché
+    clave_etapa = f"piloto{args.piloto}" if etapa == "piloto" else etapa
     sufijo = "_simulado" if args.simulado else ""
-    R, PRIV = DIR / f"resultados{sufijo}", DIR / f"privado{sufijo}"
-    RUNS = DIR / (f"runs{sufijo}" if etapa == "validacion" else f"runs_{etapa}{sufijo}")
+    # Cada versión de la plantilla tiene sus propias carpetas: no se mezclan ni se sobrescriben corridas
+    R, PRIV = DIR / f"resultados{sufijo}" / args.plantilla, DIR / f"privado{sufijo}" / args.plantilla
+    RUNS = DIR / (f"runs{sufijo}" if etapa == "validacion" else f"runs_{etapa}{sufijo}") / args.plantilla
     for d in (R, PRIV, RUNS):
         d.mkdir(parents=True, exist_ok=True)
 
@@ -124,12 +129,12 @@ def main():
         publicable.update({i: False for i in preg.id})   # las consultas del docente no se publican salvo que él decida
     assert "evaluacion_final" not in set(preg.particion), "La evaluación final no se usa en este sprint"
 
-    bot, usar, jmax = construir(bat, excluir=set(preg.id), simulado=args.simulado)
-    print(f"Batería {fuente} · etapa {etapa} · {len(preg)} preguntas · modelos {args.modelos} · "
+    bot, usar, jmax = construir(bat, excluir=set(preg.id), simulado=args.simulado, plantilla=args.plantilla)
+    print(f"Plantilla {args.plantilla} · batería {fuente} · etapa {etapa} · {len(preg)} preguntas · modelos {args.modelos} · "
           f"expansión con {len(usar)} preguntas de desarrollo · modo {modo}")
 
     # ---- respuestas (con caché: se retoma si se corta)
-    cache_ruta = PRIV / f"respuestas_{etapa}.jsonl"
+    cache_ruta = PRIV / f"respuestas_{clave_etapa}.jsonl"
     cache = {}
     if cache_ruta.exists():
         for l in open(cache_ruta, encoding="utf-8"):
@@ -183,7 +188,7 @@ def main():
     # ---- registros públicos (uno por modelo × condición), con el esquema de evaluation/log_schema.json
     for (m, c), g in pc.groupby(["modelo", "condicion"]):
         conf = dict(experimento="chatbot-llama", etapa=etapa, modelo=MODELOS[m], condicion=c,
-                    plantilla="tutor_v0.2" if c == "con_rag" else "tutor_v0.2_sin_rag", temperatura=0.0, max_tokens=MAX_TOKENS,
+                    plantilla=f"tutor_{args.plantilla}" + ("" if c == "con_rag" else "_sin_rag"), temperatura=0.0, max_tokens=MAX_TOKENS,
                     buscador=dict(bm25=BM25_CFG, denso=DENSO_CFG, alpha=ALPHA, expansion_umbral_jaccard=UMBRAL,
                                   expansion_preguntas=len(usar)) if c == "con_rag" else None,
                     k_contexto=K_CONTEXTO, corpus="v5.1", semilla=SEMILLA, bateria_fuente=fuente, modo=modo)
@@ -210,7 +215,7 @@ def main():
         hoja_ciega(pc, cache, preg, PRIV / "hoja_revision_docente.csv", PRIV / "clave_revision_docente.csv", todas=True)
         print(f"Listo. Hoja de revisión del cuestionario del docente en {PRIV}")
         return
-    pc.to_csv(R / f"por_consulta_{etapa}.csv", index=False)
+    pc.to_csv(R / f"por_consulta_{clave_etapa}.csv", index=False)
     if etapa == "piloto":
         resumen_piloto(pc); return
 
@@ -252,7 +257,7 @@ def main():
     seg.round(4).to_csv(R / "exactitud_segun_recuperacion.csv", index=False)
 
     hoja_ciega(pc, cache, preg, PRIV / "hoja_revision_ciega.csv", PRIV / "clave_revision.csv", todas=False)
-    json.dump(dict(fecha=fecha, commit=commit, bateria=fuente, modo=modo, etapa=etapa, modelos={m: MODELOS[m] for m in args.modelos},
+    json.dump(dict(fecha=fecha, commit=commit, plantilla=args.plantilla, bateria=fuente, modo=modo, etapa=etapa, modelos={m: MODELOS[m] for m in args.modelos},
                    n_preguntas=len(preg), n_respondibles=len(resp_ids), expansion_preguntas=len(usar),
                    expansion_ids=[r.id for r in usar], jaccard_max_expansion=round(max(jmax[r.id] for r in usar), 3),
                    costo_total_usd=round(float(pc.costo_usd.sum()), 4), evaluacion_final_usada=False),
@@ -298,6 +303,8 @@ def resumen_piloto(pc):
                                                   formato_ok=("formato_ok", "mean"), truncadas=("truncada", "sum"),
                                                   tokens_entrada=("tokens_entrada", "mean"), tokens_salida=("tokens_salida", "mean"),
                                                   latencia_ms=("latencia_ms", "median"), costo_usd=("costo_usd", "sum")).round(4).to_string())
+    print("Exactitud por componente:")
+    print(pc.pivot_table(index=["modelo", "condicion"], columns="componente", values="correcta", aggfunc="mean").round(3).to_string())
     print(f"Costo estimado de la corrida principal (80 preguntas): US$ "
           f"{pc.groupby(['modelo', 'condicion']).costo_usd.mean().sum() * 80:.3f}")
 

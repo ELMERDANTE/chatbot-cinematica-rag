@@ -1,6 +1,6 @@
 """Gráficos del sprint «chatbot con Llama».
 
-Uso: python experiments/chatbot_llama/graficar.py [--simulado]
+Uso: python experiments/chatbot_llama/graficar.py [--simulado] [--plantilla v0.3]
   → resultados/exactitud_rag.png, costo_vs_exactitud.png
 """
 from __future__ import annotations
@@ -16,7 +16,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "src"))
 from eda_utils import SERIE, estilo  # noqa: E402
 
-R = Path(__file__).resolve().parent / ("resultados_simulado" if "--simulado" in sys.argv else "resultados")
+PLANTILLA = sys.argv[sys.argv.index("--plantilla") + 1] if "--plantilla" in sys.argv else "v0.3"
+R = Path(__file__).resolve().parent / ("resultados_simulado" if "--simulado" in sys.argv else "resultados") / PLANTILLA
 NOMBRE = {"llama-70b": "Llama 3.3 70B", "llama-8b": "Llama 3.1 8B"}
 COND = {"sin_rag": "Sin RAG", "con_rag": "Con RAG"}
 
