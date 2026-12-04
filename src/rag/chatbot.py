@@ -33,6 +33,8 @@ BM25_CFG = dict(k1=4.0, b=0.1, peso_titulo=2, ejemplos="sin_enunciado")
 DENSO_CFG = dict(modelo="intfloat/multilingual-e5-small", ejemplos="completos")
 ALPHA = 0.7
 K_CONTEXTO = 5
+# Límite de salida. En el piloto, 900 cortó 3 de 24 respuestas (razonamientos largos sin RAG y un bucle del 8B).
+MAX_TOKENS = 2000
 
 
 # ---------------------------------------------------------------- textos
@@ -140,6 +142,8 @@ def interpretar(texto: str) -> tuple[dict, bool]:
     respuesta sin alternativa (no se descarta: el formato es parte de lo que se evalúa).
     """
     ok, d = True, None
+    # Llama a veces escribe el carácter de control DEL (U+007F) donde quiere el punto de multiplicación «·»
+    texto = (texto or "").replace("\x7f", "·")
     limpio = re.sub(r"^```(?:json)?|```$", "", (texto or "").strip(), flags=re.M).strip()
     try:
         d = json.loads(limpio)
@@ -161,8 +165,8 @@ def interpretar(texto: str) -> tuple[dict, bool]:
     fuentes = d.get("fuentes") or []
     if not isinstance(fuentes, list):
         ok, fuentes = False, [fuentes]
-    return dict(decision=decision, solucion_interna=str(d.get("solucion_interna", "")), alternativa=alt,
-                mensaje_estudiante=str(d.get("mensaje_estudiante", "")), fuentes=[str(f).strip("[] ") for f in fuentes]), ok
+    return dict(decision=decision, solucion_interna=str(d.get("solucion_interna", "")).replace("\x7f", "·"), alternativa=alt,
+                mensaje_estudiante=str(d.get("mensaje_estudiante", "")).replace("\x7f", "·"), fuentes=[str(f).strip("[] ") for f in fuentes]), ok
 
 
 # ---------------------------------------------------------------- clientes LLM
@@ -179,7 +183,7 @@ class ClienteLLM:
     """API compatible con OpenAI. La clave se lee de la variable de entorno (nunca se escribe en archivos)."""
 
     def __init__(self, base_url: str = "https://openrouter.ai/api/v1", variable_clave: str = "OPENROUTER_API_KEY",
-                 temperatura: float = 0.0, max_tokens: int = 900, reintentos: int = 4):
+                 temperatura: float = 0.0, max_tokens: int = MAX_TOKENS, reintentos: int = 4):
         from openai import OpenAI
         clave = os.environ.get(variable_clave)
         if not clave:

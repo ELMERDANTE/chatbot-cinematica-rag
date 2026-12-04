@@ -45,7 +45,7 @@ import yaml
 RAIZ = Path(__file__).resolve().parents[2]
 DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ / "src"))
-from rag.chatbot import (ALPHA, BM25_CFG, DENSO_CFG, K_CONTEXTO, Chatbot, ClienteLLM, ClienteSimulado,  # noqa: E402
+from rag.chatbot import (ALPHA, BM25_CFG, DENSO_CFG, K_CONTEXTO, MAX_TOKENS, Chatbot, ClienteLLM, ClienteSimulado,  # noqa: E402
                          CodificadorE5, CodificadorPrueba, Plantilla, Recuperador, formatear_consulta)
 from rag.expansion import filtrar  # noqa: E402
 from rag.metricas import diferencia_pareada, ic_bootstrap, recall_at  # noqa: E402
@@ -183,7 +183,7 @@ def main():
     # ---- registros públicos (uno por modelo × condición), con el esquema de evaluation/log_schema.json
     for (m, c), g in pc.groupby(["modelo", "condicion"]):
         conf = dict(experimento="chatbot-llama", etapa=etapa, modelo=MODELOS[m], condicion=c,
-                    plantilla="tutor_v0.2" if c == "con_rag" else "tutor_v0.2_sin_rag", temperatura=0.0, max_tokens=900,
+                    plantilla="tutor_v0.2" if c == "con_rag" else "tutor_v0.2_sin_rag", temperatura=0.0, max_tokens=MAX_TOKENS,
                     buscador=dict(bm25=BM25_CFG, denso=DENSO_CFG, alpha=ALPHA, expansion_umbral_jaccard=UMBRAL,
                                   expansion_preguntas=len(usar)) if c == "con_rag" else None,
                     k_contexto=K_CONTEXTO, corpus="v5.1", semilla=SEMILLA, bateria_fuente=fuente, modo=modo)

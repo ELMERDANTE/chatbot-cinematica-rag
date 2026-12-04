@@ -23,7 +23,7 @@ La condición sin RAG usa el mismo modelo y la plantilla `prompts/tutor_v0.2_sin
 | Modelo | `meta-llama/llama-3.3-70b-instruct` (principal) / `meta-llama/llama-3.1-8b-instruct` (barato) |
 | Preguntas | partición de validación: 72 respondibles de alternativas + 8 fuera de alcance (mismas en las 4 celdas) |
 
-Temperatura 0, máximo 900 tokens de salida, salida en JSON. La evaluación final no se usa. Las preguntas de desarrollo no sirven para medir aquí porque están dentro del índice (expansión supervisada).
+Temperatura 0, máximo 2000 tokens de salida (en el piloto, 900 cortó 3 de 24 respuestas), salida en JSON. La evaluación final no se usa. Las preguntas de desarrollo no sirven para medir aquí porque están dentro del índice (expansión supervisada).
 
 ## Medidas
 
