@@ -100,4 +100,14 @@ Pendiente: rúbrica experta a ciegas (`privado/v0.3/hoja_revision_ciega.csv`: 30
 
 ## Interpretación
 
-(Redacción del autor.)
+1. La diferencia de exactitud entre el sistema con RAG y sin RAG no es significativa. Es decir, en las 72 preguntas de validación, usar o no la recuperación de fichas no produjo una diferencia significativa en la proporción de respuestas correctas del modelo Llama 3.3 70B. Habrá que analizar a qué se debe.
+
+2. El modelo Llama 3.3 70B se apoya en el conocimiento que ya posee por su tamaño; por lo tanto, la ficha no cambia su resultado: acierta prácticamente igual con RAG o sin RAG, y también cuando el buscador se equivoca de ficha. En cambio, el modelo Llama 3.1 8B depende de la ficha: acierta más cuando el buscador trae la ficha relevante que cuando se equivoca de ficha.
+
+3. En el modelo Llama 3.3 70B, el RAG ayuda principalmente a abstenerse ante preguntas fuera del tema: con RAG se abstuvo en 7 de 8 preguntas fuera de cinemática, lo cual evita que el tutor responda sobre otros temas. Sin RAG, en cambio, el modelo respondió esas preguntas apoyándose en su entrenamiento general y solo se abstuvo en 2 de 8. Además, con RAG, el 100 % de las fichas citadas correspondían a las fichas del corpus que recibió el modelo. En el modelo Llama 3.1 8B, la exactitud en preguntas de teoría fue mayor con RAG (0.889) que sin RAG (0.667).
+
+   Esto es importante porque, con RAG, el tutor se ciñe a las fichas del corpus y responde de forma más centrada en el curso. Si se le pregunta por un tema sin referencia en el corpus, sin RAG podría responder igualmente con base en su entrenamiento general y hacerlo de manera incorrecta, es decir, podría incurrir en una alucinación.
+
+4. Entre los modelos Llama 3.3 70B y Llama 3.1 8B hay una gran diferencia, estadísticamente significativa (p < 0,001), por lo que no se debe a la casualidad. Si bien el modelo 8B resulta más económico, la diferencia de costo es de solo unos cuantos soles al mes para toda la academia. En cuanto a las respuestas, el modelo 70B acierta en el 85 % de las preguntas, mientras que el 8B acierta en el 54 % y se equivoca en el 46 %; es decir, se equivoca aproximadamente en 1 de cada 2 preguntas. Es un margen de error muy alto: cometería muchos errores y confundiría a los estudiantes, por lo que no aportaría como tutor. Por lo tanto, se adopta el modelo 70B, ya que un modelo con mejores resultados, aunque sea algo más caro, resulta la mejor opción.
+
+5. En cuanto a la latencia, el tiempo de espera del modelo 70B es aceptable: la mitad de las consultas tardó menos de unos 4 segundos, lo cual es un tiempo prudente para una conversación por WhatsApp. Sin embargo, aproximadamente 5 de cada 100 consultas (el 5 %) demoraron bastante más, por encima de los 15 segundos. Antes de usarlo con estudiantes, será necesario buscar alternativas que permitan solucionar estas demoras o, al menos, reducir la inquietud que pueden generar en el estudiante mientras espera la respuesta.
