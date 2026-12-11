@@ -76,9 +76,4 @@
 | **Técnicas e instrumentos** | Prueba de cinemática (formas paralelas A y B), cuestionario de satisfacción tipo Likert, rúbrica de evaluación experta a ciegas, registros del sistema y entrevista semiestructurada (complementaria). |
 | **Análisis** | McNemar (HE1, HE2); Wilcoxon de una muestra (HE3); ANCOVA con el pre-test como covariable (HE4 y HG); α = 0,05; intervalos de confianza y tamaños del efecto. |
 
-## 5. Historial de cambios
 
-| Fecha | Cambio | Motivo |
-|---|---|---|
-| Diciembre de 2026 | Objetivos e hipótesis reorientados a un diseño experimental: cada OE contrasta una manipulación o un valor de referencia. Se retiran como objetivos el diagnóstico (antiguo OE1) y el desarrollo del prototipo (antiguo OE2): el diagnóstico pasa a ser caracterización inicial y el desarrollo queda en el OG. La relación entre intensidad de uso y ganancia (antigua HE4, exploratoria) pasa a ser análisis complementario; la nueva HE4 contrasta el rendimiento frente al grupo de control. HE2 pasa de «tasa de afirmaciones no sustentadas» a «proporción de respuestas con al menos una afirmación no sustentada». La satisfacción se contrasta frente al punto neutro (3). | Observación del docente: los objetivos estaban alineados con una tesis de investigación descriptiva y no con una tesis experimental. |
-| Noviembre de 2026 | Primera versión de la matriz, transcrita del proyecto de investigación (capítulos I–IV). | — |
