@@ -1,0 +1,33 @@
+modelo,contexto,recupero,n,exactitud
+gemma-12b,k1,ficha relevante en el contexto,76,0.8289
+gemma-12b,k1,sin ficha relevante,104,0.6827
+gemma-12b,k2,ficha relevante en el contexto,94,0.7979
+gemma-12b,k2,sin ficha relevante,86,0.6279
+gemma-12b,k3,ficha relevante en el contexto,105,0.8286
+gemma-12b,k3,sin ficha relevante,75,0.68
+gemma-12b,k5,ficha relevante en el contexto,123,0.7886
+gemma-12b,k5,sin ficha relevante,57,0.6316
+gemma-4b,k1,ficha relevante en el contexto,76,0.5526
+gemma-4b,k1,sin ficha relevante,104,0.3269
+gemma-4b,k2,ficha relevante en el contexto,94,0.5532
+gemma-4b,k2,sin ficha relevante,86,0.3953
+gemma-4b,k3,ficha relevante en el contexto,105,0.6286
+gemma-4b,k3,sin ficha relevante,75,0.4533
+gemma-4b,k5,ficha relevante en el contexto,123,0.5041
+gemma-4b,k5,sin ficha relevante,57,0.386
+llama-3b,k1,ficha relevante en el contexto,76,0.4605
+llama-3b,k1,sin ficha relevante,104,0.2788
+llama-3b,k2,ficha relevante en el contexto,94,0.3511
+llama-3b,k2,sin ficha relevante,86,0.2442
+llama-3b,k3,ficha relevante en el contexto,105,0.4381
+llama-3b,k3,sin ficha relevante,75,0.2533
+llama-3b,k5,ficha relevante en el contexto,123,0.3659
+llama-3b,k5,sin ficha relevante,57,0.1053
+llama-8b,k1,ficha relevante en el contexto,76,0.7763
+llama-8b,k1,sin ficha relevante,104,0.4135
+llama-8b,k2,ficha relevante en el contexto,94,0.6809
+llama-8b,k2,sin ficha relevante,86,0.4186
+llama-8b,k3,ficha relevante en el contexto,105,0.6571
+llama-8b,k3,sin ficha relevante,75,0.3733
+llama-8b,k5,ficha relevante en el contexto,123,0.6179
+llama-8b,k5,sin ficha relevante,57,0.4561
