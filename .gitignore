@@ -34,3 +34,4 @@ venv/
 Thumbs.db
 # --- Chatbot con Llama: respuestas completas y hojas de revisión (contienen textos protegidos) ---
 experiments/chatbot_llama/privado*/
+experiments/razonamiento/privado*/
