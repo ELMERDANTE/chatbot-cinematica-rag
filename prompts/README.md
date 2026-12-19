@@ -12,3 +12,11 @@ Plantillas versionadas del prompt pedagógico.
 - Cada cambio genera una nueva versión (`tutor_v0.2.txt`, …); no se sobrescriben versiones anteriores.
 - La plantilla se congela antes de la evaluación final.
 - La línea base sin RAG usa la misma plantilla, sin el bloque CONTEXTO y sin la regla 1.
+- `tutor_v0.4.txt` y `tutor_v0.4_sin_rag.txt`: v0.3 más una regla de brevedad para modelos pequeños (solución interna en un único texto de hasta 150 palabras, sin repetir pasos, y una sola revisión si el resultado no coincide con las alternativas). Motivo: en el piloto del sprint de modelos pequeños, con v0.3, muchas respuestas de Llama 3B y Gemma 4B se cortaban a los 2000 tokens por razonamientos que se alargaban o se repetían. El cambio es idéntico con y sin RAG.
+
+## Resolvedor y mensaje en dos etapas (sprint «razonamiento»)
+
+- `resolver_libre_v0.1.txt`: solo resuelve, en texto libre, sin formato JSON ni reglas pedagógicas; termina con «RESPUESTA: X» (letra o ABSTENER).
+- `resolver_py_v0.1.txt`: igual, pero los cálculos se escriben en un bloque de Python que guarda el valor en `resultado`; Python lo ejecuta y el valor se compara con las alternativas (`src/rag/calculo.py`).
+- `ensenar_v0.1.txt`: a partir de la solución verificada, redacta el mensaje al estudiante en JSON (`mensaje_estudiante`, `fuentes`) con las reglas del tutor: guía por pasos, cita fuentes y no da el valor final ni la letra.
+- `ensenar_v0.2.txt`: v0.1 más una regla: tampoco escribe la fórmula, la relación o el texto de la alternativa correcta cuando la respuesta es conceptual. Motivo: con v0.1, en una pregunta cuya respuesta era una fórmula, el mensaje la escribía (y el control automático no lo detectó, porque buscaba el texto exacto).

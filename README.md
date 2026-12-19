@@ -26,6 +26,8 @@ El sistema es una herramienta de **refuerzo extracurricular**; no reemplaza al d
 - **Problema general:** ¿En qué medida el uso de un chatbot educativo basado en IA generativa y RAG, accesible a través de WhatsApp, mejora el rendimiento en cinemática de los estudiantes preuniversitarios, en comparación con el refuerzo académico convencional?
 - **Pregunta técnica:** ¿En qué medida la recuperación de información (RAG) mejora la corrección y la fidelidad de las respuestas respecto del mismo LLM sin recuperación?
 
+Problemas, objetivos e hipótesis completos, con su operacionalización: [`docs/matriz_consistencia.md`](docs/matriz_consistencia.md).
+
 ## 3. Arquitectura del sistema
 
 ![Arquitectura del prototipo](docs/figuras/arquitectura.png)
@@ -189,7 +191,35 @@ Flujo: consulta → buscador adoptado (BM25 + expansión supervisada + `multilin
 
 70B, con RAG − sin RAG: −0,028 [−0,111; +0,042], McNemar p = 0,73. Historia de las corridas (v0.2 → v0.3) y tablas completas en el README del experimento. Pendiente: rúbrica experta a ciegas.
 
-## 13. Estructura del repositorio
+## 13. Modelos pequeños y dosis de contexto
+
+Detalle: [`experiments/modelos_pequenos/`](experiments/modelos_pequenos/README.md) · notebook (Google Colab, GPU T4): [`notebooks/09_modelos_pequenos.ipynb`](notebooks/09_modelos_pequenos.ipynb).
+
+¿Con qué modelo pequeño —ejecutable en un equipo propio— y con cuántas fichas mejora el RAG? Llama 3.1 8B, Llama 3.2 3B, Gemma 3 12B y Gemma 3 4B (Qwen3 8B fue retirado de OpenRouter), sin RAG y con 1, 2, 3 o 5 fichas, sobre las 200 preguntas de desarrollo en 5 pliegues (índice de expansión construido sin las preguntas de cada pliegue; k elegido por validación cruzada anidada). Prueba de velocidad en equipo propio con Ollama (GPU y CPU).
+
+| Modelo | Sin RAG | RAG (k elegido) | p (McNemar) |
+|---|---|---|---|
+| Gemma 3 4B | 0,428 | 0,556 | 0,004 |
+| Gemma 3 12B | 0,739 | 0,767 | 0,442 |
+| Llama 3.1 8B | 0,517 | 0,528 | 0,899 |
+| Llama 3.2 3B | 0,328 | 0,328 | 1,000 |
+
+Equipo propio (Gemma 3 4B, k = 3): latencia p50 6,9 s con GPU T4 y 193 s solo con CPU de 2 núcleos.
+
+## 14. Razonamiento: resolver aparte, calcular con Python y votar
+
+Detalle: [`experiments/razonamiento/`](experiments/razonamiento/README.md) · notebook (Google Colab): [`notebooks/10_razonamiento.ipynb`](notebooks/10_razonamiento.ipynb).
+
+En el sprint anterior el RAG ayudó en teoría pero casi nada en práctica: el límite era el cálculo. Se comparan cuatro formas de resolver, todas con RAG y 3 fichas, en Gemma 3 4B y 12B y Llama 3.1 8B y 3.3 70B: el tutor v0.4 (referencia), resolver en una llamada aparte, resolver con los cálculos en Python (ejecutados y comparados con las alternativas) y el voto de 5 soluciones, cuyo acuerdo sirve para derivar al docente cuando el tutor duda. 200 preguntas de desarrollo, mismos pliegues.
+
+| Modelo | base | resolver | resolver_py | voto_py | p de Holm (voto_py − base) |
+|---|---|---|---|---|---|
+| Gemma 3 12B | 0,706 | 0,800 | 0,817 | 0,839 | 0,002 |
+| Llama 3.3 70B | 0,794 | 0,800 | 0,856 | 0,861 | 0,536 |
+| Llama 3.1 8B | 0,544 | 0,506 | 0,528 | 0,689 | 0,006 |
+| Gemma 3 4B | 0,550 | 0,589 | 0,522 | 0,556 | 1,000 |
+
+## 15. Estructura del repositorio
 
 ```
 chatbot-cinematica-rag/
@@ -208,14 +238,14 @@ chatbot-cinematica-rag/
 ├── prompts/                ← plantillas versionadas del prompt pedagógico
 ├── src/                    ← código fuente (rag/: recuperación, enrutador, métricas, búsqueda densa, expansión y chatbot completo)
 ├── evaluation/             ← protocolo, métricas y esquema de registro
-├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/, embeddings_contextuales/, chatbot_llama/)
-├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda, 07_embeddings_contextuales, 08_chatbot_llama
+├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/, embeddings_contextuales/, chatbot_llama/, modelos_pequenos/, razonamiento/)
+├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda, 07_embeddings_contextuales, 08_chatbot_llama, 09_modelos_pequenos, 10_razonamiento
 └── results/                ← resultados agregados (eda/: informe, figuras y tablas)
 ```
 
 Cada carpeta contiene su propio `README.md` con su propósito y su contenido previsto.
 
-## 14. Política de datos y ética
+## 16. Política de datos y ética
 
 - **Este repositorio no contiene datos personales de estudiantes.** Los registros de interacción se anonimizan y se almacenan fuera del repositorio.
 - **El corpus se publica completo:** son síntesis propias que citan sus fuentes (Lumbreras y Giancoli) sin reproducir su texto.
@@ -225,7 +255,7 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - Las claves de API se gestionan con variables de entorno (`.env`), nunca en el código.
 - El tratamiento de datos se ajusta a la Ley N.° 29733, Ley de Protección de Datos Personales (Perú).
 
-## 15. Hoja de ruta
+## 17. Hoja de ruta
 
 - [x] Proyecto de investigación (capítulos I–IV)
 - [x] Diseño reproducible del flujo experimental
@@ -248,6 +278,6 @@ Cada carpeta contiene su propio `README.md` con su propósito y su contenido pre
 - [ ] Intervención con estudiantes — ciclo 2027-I
 - [ ] Análisis de resultados e informe final
 
-## 16. Cómo citar
+## 18. Cómo citar
 
 > Rojas Zuta, E. D. (2026). *Desarrollo y evaluación de un chatbot educativo basado en IA generativa y RAG para reforzar el aprendizaje de cinemática preuniversitaria en una academia de Chachapoyas* [Proyecto de tesis de maestría]. Universidad Nacional de Ingeniería.

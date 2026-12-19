@@ -6,6 +6,7 @@ Piezas:
   - Plantilla        : lee prompts/tutor_v0.2*.txt y la separa en mensaje de sistema y de usuario.
   - ClienteLLM       : cualquier API compatible con OpenAI (OpenRouter por defecto). Registra tokens,
                        latencia y costo de cada llamada.
+  - ClienteOllama    : modelo en el propio equipo (Ollama, API nativa con los mismos parámetros que la API).
   - ClienteSimulado  : respuestas falsas, para probar todo el flujo sin API ni costo.
   - Chatbot          : une las piezas; `responder(consulta, modelo, con_rag)`.
 
@@ -135,6 +136,12 @@ class Plantilla:
 
 # ---------------------------------------------------------------- respuesta del LLM
 
+def _entero(s: str):
+    """Un modelo en bucle puede escribir un número de miles de dígitos, que Python no convierte a entero:
+    se lee como infinito y el resto del JSON (la alternativa) se conserva."""
+    return int(s) if len(s) < 4000 else float("inf")
+
+
 def interpretar(texto: str) -> tuple[dict, bool]:
     """JSON del tutor a partir del texto del LLM (tolera ```json … ``` y texto alrededor).
 
@@ -147,12 +154,12 @@ def interpretar(texto: str) -> tuple[dict, bool]:
     texto = (texto or "").replace("\x7f", "·")
     limpio = re.sub(r"^```(?:json)?|```$", "", (texto or "").strip(), flags=re.M).strip()
     try:
-        d = json.loads(limpio)
-    except json.JSONDecodeError:
+        d = json.loads(limpio, parse_int=_entero)
+    except ValueError:
         m = re.search(r"\{.*\}", limpio, flags=re.S)
         try:
-            d = json.loads(m.group(0)) if m else None
-        except json.JSONDecodeError:
+            d = json.loads(m.group(0), parse_int=_entero) if m else None
+        except ValueError:
             d = None
     if not isinstance(d, dict):
         return dict(decision="responder", solucion_interna="", alternativa=None, mensaje_estudiante=texto or "", fuentes=[]), False
@@ -176,8 +183,11 @@ def interpretar(texto: str) -> tuple[dict, bool]:
     fuentes = d.get("fuentes") or []
     if not isinstance(fuentes, list):
         ok, fuentes = False, [fuentes]
-    return dict(decision=decision, solucion_interna=str(d.get("solucion_interna") or "").replace("\x7f", "·"), alternativa=alt,
-                mensaje_estudiante=str(d.get("mensaje_estudiante") or "").replace("\x7f", "·"), fuentes=[str(f).strip("[] ") for f in fuentes]), ok
+    # Un modelo puede escribir un escape JSON inválido (p. ej. "\\uddac", un sustituto suelto); se reemplaza por "?"
+    limpiar = lambda t: t.encode("utf-8", "replace").decode("utf-8")
+    return dict(decision=decision, solucion_interna=limpiar(str(d.get("solucion_interna") or "").replace("\x7f", "·")), alternativa=alt,
+                mensaje_estudiante=limpiar(str(d.get("mensaje_estudiante") or "").replace("\x7f", "·")),
+                fuentes=[limpiar(str(f).strip("[] ")) for f in fuentes]), ok
 
 
 # ---------------------------------------------------------------- clientes LLM
@@ -187,6 +197,10 @@ def interpretar(texto: str) -> tuple[dict, bool]:
 PRECIOS = {
     "meta-llama/llama-3.3-70b-instruct": (0.10, 0.32),
     "meta-llama/llama-3.1-8b-instruct": (0.02, 0.04),
+    "meta-llama/llama-3.2-3b-instruct": (0.05, 0.33),
+    "google/gemma-3-12b-it": (0.05, 0.15),
+    "google/gemma-3-4b-it": (0.02, 0.07),
+    "qwen/qwen3-8b": (0.05, 0.40),
 }
 
 
@@ -194,23 +208,28 @@ class ClienteLLM:
     """API compatible con OpenAI. La clave se lee de la variable de entorno (nunca se escribe en archivos)."""
 
     def __init__(self, base_url: str = "https://openrouter.ai/api/v1", variable_clave: str = "OPENROUTER_API_KEY",
-                 temperatura: float = 0.0, max_tokens: int = MAX_TOKENS, reintentos: int = 4):
+                 temperatura: float = 0.0, max_tokens: int = MAX_TOKENS, reintentos: int = 4, local: bool = False):
+        """local=True: servidor propio compatible con OpenAI (p. ej., Ollama en http://localhost:11434/v1); costo 0."""
         from openai import OpenAI
-        clave = os.environ.get(variable_clave)
+        clave = "local" if local else os.environ.get(variable_clave)
         if not clave:
             raise RuntimeError(f"Falta la variable de entorno {variable_clave} (en Colab: Secrets).")
-        self.c = OpenAI(base_url=base_url, api_key=clave, timeout=120)
-        self.openrouter = "openrouter" in base_url
+        self.c = OpenAI(base_url=base_url, api_key=clave, timeout=600 if local else 120)
+        self.openrouter, self.local = "openrouter" in base_url, local
         self.temperatura, self.max_tokens, self.reintentos = temperatura, max_tokens, reintentos
 
-    def generar(self, modelo: str, sistema: str, usuario: str) -> dict:
+    def generar(self, modelo: str, sistema: str, usuario: str, extra_body: dict | None = None, json_: bool = True,
+                temperatura: float | None = None, semilla: int = 20261015, max_tokens: int | None = None) -> dict:
+        """json_=False: texto libre (p. ej., el resolvedor con código). temperatura/semilla: para muestrear varias soluciones."""
         extra = {"usage": {"include": True}} if self.openrouter else {}
+        extra.update(extra_body or {})
+        formato = {"response_format": {"type": "json_object"}} if json_ else {}
         for intento in range(self.reintentos + 1):
             try:
                 t = time.perf_counter()
                 r = self.c.chat.completions.create(
-                    model=modelo, temperature=self.temperatura, max_tokens=self.max_tokens, seed=20261015,
-                    response_format={"type": "json_object"}, extra_body=extra,
+                    model=modelo, temperature=self.temperatura if temperatura is None else temperatura,
+                    max_tokens=max_tokens or self.max_tokens, seed=semilla, extra_body=extra, **formato,
                     messages=[{"role": "system", "content": sistema}, {"role": "user", "content": usuario}])
                 lat = (time.perf_counter() - t) * 1000
                 break
@@ -222,7 +241,7 @@ class ClienteLLM:
                 time.sleep(espera)
         u = r.usage
         te, ts = int(u.prompt_tokens or 0), int(u.completion_tokens or 0)
-        costo = getattr(u, "cost", None)
+        costo = 0.0 if self.local else getattr(u, "cost", None)
         if costo is None:
             pe, ps = PRECIOS.get(modelo, (float("nan"), float("nan")))
             costo = (te * pe + ts * ps) / 1e6
@@ -232,11 +251,51 @@ class ClienteLLM:
                     fin=r.choices[0].finish_reason)
 
 
+class ClienteOllama:
+    """Modelo en el propio equipo con Ollama, por su API nativa (/api/chat).
+
+    La vía compatible con OpenAI de Ollama no recibe la penalización por repetición ni el tamaño de la ventana de
+    contexto (por defecto pequeña): con ella, el modelo local no se generaba con los mismos parámetros que por la API.
+    Aquí se pasan explícitamente: repeat_penalty, num_ctx, num_predict, temperatura y semilla. Costo 0.
+    """
+
+    def __init__(self, base_url: str = "http://localhost:11434", max_tokens: int = MAX_TOKENS, num_ctx: int = 8192,
+                 temperatura: float = 0.0):
+        self.base_url, self.max_tokens, self.num_ctx, self.temperatura = base_url.rstrip("/"), max_tokens, num_ctx, temperatura
+
+    def generar(self, modelo: str, sistema: str, usuario: str, extra_body: dict | None = None, json_: bool = True,
+                temperatura: float | None = None, semilla: int = 20261015, max_tokens: int | None = None) -> dict:
+        import urllib.request
+        extra = extra_body or {}
+        opciones = dict(temperature=self.temperatura if temperatura is None else temperatura, seed=semilla,
+                        num_predict=max_tokens or self.max_tokens, num_ctx=self.num_ctx,
+                        repeat_penalty=extra.get("repetition_penalty", 1.0))
+        cuerpo = dict(model=modelo, stream=False, options=opciones,
+                      messages=[{"role": "system", "content": sistema}, {"role": "user", "content": usuario}])
+        if json_:
+            cuerpo["format"] = "json"
+        pedido = urllib.request.Request(self.base_url + "/api/chat", data=json.dumps(cuerpo).encode(),
+                                        headers={"Content-Type": "application/json"})
+        t = time.perf_counter()
+        with urllib.request.urlopen(pedido, timeout=1800) as r:
+            d = json.loads(r.read())
+        lat = (time.perf_counter() - t) * 1000
+        ns = lambda k: d.get(k, 0) / 1e9   # duraciones en nanosegundos
+        return dict(texto=d["message"]["content"] or "", tokens_entrada=int(d.get("prompt_eval_count", 0)),
+                    tokens_salida=int(d.get("eval_count", 0)), latencia_ms=round(lat), costo_usd=0.0,
+                    modelo_id_devuelto=d.get("model", modelo), proveedor="ollama (local)", fin=d.get("done_reason"),
+                    segundos_lectura=round(ns("prompt_eval_duration"), 3), segundos_escritura=round(ns("eval_duration"), 3),
+                    segundos_carga=round(ns("load_duration"), 3))
+
+
 class ClienteSimulado:
     """Respuestas falsas y reproducibles (sin API): solo para verificar el flujo de punta a punta."""
 
-    def generar(self, modelo: str, sistema: str, usuario: str) -> dict:
-        rnd = random.Random(hashlib.sha256((modelo + usuario).encode()).hexdigest())
+    def generar(self, modelo: str, sistema: str, usuario: str, extra_body: dict | None = None, json_: bool = True,
+                temperatura: float | None = None, semilla: int = 20261015, max_tokens: int | None = None) -> dict:
+        rnd = random.Random(hashlib.sha256((modelo + usuario + (str(semilla) if temperatura else "")).encode()).hexdigest())
+        if not json_:
+            return self._texto_libre(rnd, modelo, sistema, usuario)
         ids = re.findall(r"^\[([A-Z]+-[A-Z]+-[A-Z]\d+)\]", usuario, flags=re.M)
         alternativas = re.findall(r"^([A-E])\) ", usuario, flags=re.M)
         abstener = not alternativas and rnd.random() < 0.7
@@ -246,6 +305,24 @@ class ClienteSimulado:
         texto = json.dumps(d, ensure_ascii=False)
         if rnd.random() < 0.05:
             texto = "```json\n" + texto + "\n```"
+        te, ts = len(sistema + usuario) // 4, len(texto) // 4
+        pe, ps = PRECIOS.get(modelo, (0.0, 0.0))
+        return dict(texto=texto, tokens_entrada=te, tokens_salida=ts, latencia_ms=rnd.randint(400, 2500),
+                    costo_usd=(te * pe + ts * ps) / 1e6, modelo_id_devuelto=modelo + " (simulado)", proveedor="simulado", fin="stop")
+
+
+    @staticmethod
+    def _texto_libre(rnd, modelo, sistema, usuario):
+        """Resolvedor simulado: a veces escribe código cuyo resultado coincide con una alternativa."""
+        alternativas = dict(re.findall(r"^([A-E])\) (.*)$", usuario, flags=re.M))
+        if not alternativas:
+            texto = "No corresponde a cinemática (simulado).\nRESPUESTA: " + ("ABSTENER" if rnd.random() < 0.7 else "A")
+        else:
+            letra = rnd.choice(sorted(alternativas))
+            num = re.findall(r"\d+(?:,\d+)?", alternativas[rnd.choice(sorted(alternativas))])
+            codigo = (f"```python\nimport math\nresultado = {num[0].replace(',', '.')}\n```\n"
+                      if num and "Python" in sistema and rnd.random() < 0.8 else "")
+            texto = f"Planteamiento (simulado).\n{codigo}RESPUESTA: {letra}"
         te, ts = len(sistema + usuario) // 4, len(texto) // 4
         pe, ps = PRECIOS.get(modelo, (0.0, 0.0))
         return dict(texto=texto, tokens_entrada=te, tokens_salida=ts, latencia_ms=rnd.randint(400, 2500),
