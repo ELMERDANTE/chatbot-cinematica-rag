@@ -1,2 +1,0 @@
-modelo,dispositivo,k,n,exactitud,formato_ok,truncadas,latencia_p50_s,latencia_p95_s,tokens_entrada_medio,tokens_salida_medio,lectura_tokens_por_s,escritura_tokens_por_s
-gemma3:4b,gpu,3,30,0.533,0.9,3,6.936,26.264,1137.667,413.8,1669.221,48.055
