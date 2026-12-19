@@ -1,0 +1,15 @@
+experimento: modelos-pequenos
+modelo: google/gemma-3-4b-it
+parametros_api: {}
+contexto: sin_rag
+plantilla: tutor_v0.4_sin_rag
+temperatura: 0.0
+max_tokens: 1200
+repetition_penalty: 1.1
+buscador: null
+particion: desarrollo
+pliegues: 5
+semilla: 20261015
+bateria_fuente: completa (privada)
+modo: api
+dispositivo: null

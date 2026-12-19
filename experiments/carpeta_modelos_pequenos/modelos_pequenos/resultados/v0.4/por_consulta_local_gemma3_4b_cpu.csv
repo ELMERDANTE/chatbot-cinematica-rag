@@ -1,0 +1,11 @@
+consulta_id,modelo,contexto,k,pliegue,subtema,componente,respondible,decision,alternativa,formato_ok,truncada,tokens_entrada,tokens_salida,latencia_ms,costo_usd,correcta,abstencion_indebida,abstencion_correcta,ficha_relevante_en_contexto,fuentes_validas
+BAT-MCU-008,gemma3:4b,k3,3,1,MCU,teoria,True,responder,A,True,False,1105,133,172916,0.0,1,0,,1,1
+BAT-MCU-022,gemma3:4b,k3,3,0,MCU,practica,True,responder,A,True,False,1016,177,190493,0.0,1,0,,1,1
+BAT-MPCL-012,gemma3:4b,k3,3,4,MPCL,teoria,True,responder,B,True,False,1051,209,191257,0.0,1,0,,1,1
+BAT-MPCL-025,gemma3:4b,k3,3,0,MPCL,practica,True,responder,C,True,False,1042,214,194119,0.0,1,0,,1,1
+BAT-MRU-011,gemma3:4b,k3,3,3,MRU,teoria,True,responder,C,True,False,1148,222,198959,0.0,0,0,,0,1
+BAT-MRU-022,gemma3:4b,k3,3,1,MRU,practica,True,responder,B,True,False,1181,300,243372,0.0,1,0,,1,1
+BAT-MRUV-013,gemma3:4b,k3,3,2,MRUV,teoria,True,responder,A,True,False,1227,166,189865,0.0,0,0,,1,1
+BAT-MRUV-027,gemma3:4b,k3,3,0,MRUV,practica,True,responder,B,True,False,1168,231,205211,0.0,0,0,,0,1
+BAT-MVCL-014,gemma3:4b,k3,3,1,MVCL,teoria,True,responder,A,True,False,1110,154,163097,0.0,1,0,,1,1
+BAT-MVCL-022,gemma3:4b,k3,3,0,MVCL,practica,True,responder,B,True,False,1233,239,225834,0.0,1,0,,1,1

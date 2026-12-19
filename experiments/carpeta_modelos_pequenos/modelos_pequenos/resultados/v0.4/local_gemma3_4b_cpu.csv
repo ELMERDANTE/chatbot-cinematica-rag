@@ -1,0 +1,2 @@
+modelo,dispositivo,k,n,exactitud,formato_ok,truncadas,latencia_p50_s,latencia_p95_s,tokens_entrada_medio,tokens_salida_medio,lectura_tokens_por_s,escritura_tokens_por_s
+gemma3:4b,cpu,3,10,0.7,1.0,0,192.688,235.48,1128.1,204.5,10.124,2.375
