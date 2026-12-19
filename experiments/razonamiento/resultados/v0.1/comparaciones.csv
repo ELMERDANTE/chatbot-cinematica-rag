@@ -1,0 +1,21 @@
+modelo,comparacion,exactitud_a,exactitud_b,diferencia,ic95,p_bootstrap,solo_b_acierta,solo_a_acierta,p_mcnemar,p_holm
+gemma-4b,resolver − base,0.55,0.5889,0.0389,[-0.033; +0.117],0.3532,28,21,0.3916,1.0
+gemma-4b,resolver_py − base,0.55,0.5222,-0.0278,[-0.106; +0.050],0.5224,24,29,0.5831,1.0
+gemma-4b,voto_py − base,0.55,0.5556,0.0056,[-0.072; +0.083],0.9412,26,25,1.0,1.0
+gemma-4b,efecto de Python (resolver_py − resolver),0.5889,0.5222,-0.0667,[-0.144; +0.011],0.1076,20,32,0.1263,1.0
+gemma-4b,efecto del voto (voto_py − resolver_py),0.5222,0.5556,0.0333,[-0.033; +0.100],0.3592,21,15,0.405,1.0
+gemma-12b,resolver − base,0.7056,0.8,0.0944,[+0.028; +0.167],0.0076,29,12,0.0115,0.1841
+gemma-12b,resolver_py − base,0.7056,0.8167,0.1111,[+0.039; +0.189],0.0016,35,15,0.0066,0.1122
+gemma-12b,voto_py − base,0.7056,0.8389,0.1333,[+0.072; +0.200],0.0,31,7,0.0001,0.0022
+gemma-12b,efecto de Python (resolver_py − resolver),0.8,0.8167,0.0167,[-0.039; +0.072],0.6336,15,12,0.7011,1.0
+gemma-12b,efecto del voto (voto_py − resolver_py),0.8167,0.8389,0.0222,[-0.028; +0.072],0.4384,12,8,0.5034,1.0
+llama-8b,resolver − base,0.5444,0.5056,-0.0389,[-0.117; +0.039],0.378,22,29,0.4011,1.0
+llama-8b,resolver_py − base,0.5444,0.5278,-0.0167,[-0.089; +0.056],0.7256,21,24,0.766,1.0
+llama-8b,voto_py − base,0.5444,0.6889,0.1444,[+0.072; +0.222],0.0,38,12,0.0003,0.0055
+llama-8b,efecto de Python (resolver_py − resolver),0.5056,0.5278,0.0222,[-0.056; +0.100],0.634,28,24,0.6778,1.0
+llama-8b,efecto del voto (voto_py − resolver_py),0.5278,0.6889,0.1611,[+0.089; +0.233],0.0,40,11,0.0001,0.0011
+llama-70b,resolver − base,0.7944,0.8,0.0056,[-0.050; +0.061],0.9324,15,14,1.0,1.0
+llama-70b,resolver_py − base,0.7944,0.8556,0.0611,[+0.000; +0.122],0.0652,23,12,0.0895,1.0
+llama-70b,voto_py − base,0.7944,0.8611,0.0667,[+0.011; +0.122],0.0268,20,8,0.0357,0.5355
+llama-70b,efecto de Python (resolver_py − resolver),0.8,0.8556,0.0556,[-0.006; +0.117],0.096,22,12,0.1214,1.0
+llama-70b,efecto del voto (voto_py − resolver_py),0.8556,0.8611,0.0056,[-0.039; +0.050],0.9144,9,8,1.0,1.0

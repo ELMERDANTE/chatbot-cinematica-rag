@@ -1,0 +1,28 @@
+experimento: razonamiento
+modelo: google/gemma-3-4b-it
+parametros_api: {}
+llamada: resolver_py
+prompt: resolver_py_v0.1
+temperatura: 0.0
+semilla: 20261015
+max_tokens: 1500
+repetition_penalty: 1.1
+calculo_python: true
+tolerancia_python: 0.05
+buscador:
+  bm25:
+    k1: 4.0
+    b: 0.1
+    peso_titulo: 2
+    ejemplos: sin_enunciado
+  denso:
+    modelo: intfloat/multilingual-e5-small
+    ejemplos: completos
+  alpha: 0.7
+  k: 3
+  expansion_umbral_jaccard: 0.45
+  expansion_por_pliegue: true
+particion: desarrollo
+pliegues: 5
+bateria_fuente: completa (privada)
+modo: api
