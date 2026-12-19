@@ -1,5 +1,0 @@
-modelo,respondibles,con_codigo,codigo_ejecutado,coincide_con_alternativa,error_de_ejecucion,python_discrepa_del_modelo,en_discrepancia_acierta_python,en_discrepancia_acierta_modelo
-gemma-4b,180,154,120,53,34,19,17,1
-gemma-12b,180,173,126,95,47,40,35,2
-llama-8b,180,150,116,56,34,20,16,3
-llama-70b,180,168,139,106,29,33,32,1
