@@ -20,3 +20,12 @@ Plantillas versionadas del prompt pedagógico.
 - `resolver_py_v0.1.txt`: igual, pero los cálculos se escriben en un bloque de Python que guarda el valor en `resultado`; Python lo ejecuta y el valor se compara con las alternativas (`src/rag/calculo.py`).
 - `ensenar_v0.1.txt`: a partir de la solución verificada, redacta el mensaje al estudiante en JSON (`mensaje_estudiante`, `fuentes`) con las reglas del tutor: guía por pasos, cita fuentes y no da el valor final ni la letra.
 - `ensenar_v0.2.txt`: v0.1 más una regla: tampoco escribe la fórmula, la relación o el texto de la alternativa correcta cuando la respuesta es conceptual. Motivo: con v0.1, en una pregunta cuya respuesta era una fórmula, el mensaje la escribía (y el control automático no lo detectó, porque buscaba el texto exacto).
+
+## Tutor completo (src/rag/tutor.py)
+
+- `resolver_abierto_v0.1.txt`: el resolvedor con Python para consultas sin alternativas; termina con «RESULTADO: <valor> <unidad>» y el valor se vota entre las 5 soluciones.
+- `seguimiento_v0.1.txt`: los turnos siguientes de la conversación. Evalúa el paso del estudiante contra la solución verificada, da una pista y solo confirma el resultado cuando el estudiante ya lo escribió. No menciona códigos de fichas y habla siempre como tutor.
+- `estudiante_simulado_v0.1.txt`: un modelo que hace de estudiante (perfiles «aplicado» y «con errores») para probar conversaciones antes del piloto (`src/rag/simulacion.py`).
+- `ensenar_v0.3.txt`: v0.2 más dos reglas: habla siempre como tutor (no en primera persona del estudiante) y no menciona documentos ni códigos de fichas. Motivo: defectos observados en el cuaderno 11.
+- `transcribir_v0.1.txt`: copia el ejercicio de una fotografía sin resolverlo y señala lo que no se lee (`src/rag/foto.py`). El estudiante revisa el texto antes de consultar.
+- `transcribir_v0.2.txt`: v0.1 más reglas para alternativas en varias columnas, marcas o tachas sobre las opciones y varios ejercicios en la misma foto. Motivo: en una foto real con tres ejercicios, el modelo mezcló las alternativas de dos de ellos.

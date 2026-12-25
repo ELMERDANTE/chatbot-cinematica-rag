@@ -1,0 +1,2 @@
+modelo,n,exactitud_sin_umbral,ic95,cobertura_umbral_4,exactitud_respondidas,errores_por_100,derivadas,abstenciones,soluciones_con_python,soluciones_sin_valor,truncadas,latencia_p50_s,costo_por_1000_consultas_usd
+gemma-12b,119,0.6303,[0.538; 0.714],0.6387,0.8816,7.563,0.3613,0.0,0.9563,0.0034,2,5.905,0.5514

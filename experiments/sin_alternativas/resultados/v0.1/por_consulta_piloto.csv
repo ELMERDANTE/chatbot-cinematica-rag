@@ -1,0 +1,11 @@
+consulta_id,modelo,subtema,pliegue,unidad,valor_clave,valor_votado,abstiene,votos,correcta,decision,con_python,sin_valor,truncadas,latencia_ms,costo_usd
+BAT-MCU-019,gemma-12b,MCU,2,m/s,25.132741228718345,[25.132741228718345],False,5,1,responder,5,0,0,5022,0.00037454
+BAT-MCU-020,gemma-12b,MCU,4,m/s,4.7,[4.71238898038469],False,5,1,responder,5,0,0,5884,0.00041541
+BAT-MPCL-019,gemma-12b,MPCL,2,m/s,50.0,[50.0],False,5,1,responder,5,0,0,10488,0.00046953
+BAT-MPCL-025,gemma-12b,MPCL,0,m,10.0,[10.0],False,5,1,responder,5,0,0,5230,0.0004467
+BAT-MRU-019,gemma-12b,MRU,3,m/s,10.44,[10.438413361169102],False,5,1,responder,5,0,0,3800,0.00032125000000000003
+BAT-MRU-020,gemma-12b,MRU,0,m,1200.0,[1200.0],False,5,1,responder,5,0,0,4710,0.000384365
+BAT-MRUV-024,gemma-12b,MRUV,1,m/s²,250000.0,[0.019290123456790122],False,2,0,derivar,5,0,0,8148,0.000541845
+BAT-MRUV-025,gemma-12b,MRUV,3,,2.0,[2.0],False,5,1,responder,5,0,0,5545,0.000474705
+BAT-MVCL-021,gemma-12b,MVCL,4,m,20.0,[20.0],False,5,1,responder,5,0,0,7749,0.000475165
+BAT-MVCL-022,gemma-12b,MVCL,0,m,122.5,[122.50000000000001],False,5,1,responder,5,0,0,7022,0.000407385

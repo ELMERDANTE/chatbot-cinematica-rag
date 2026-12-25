@@ -1,0 +1,15 @@
+experimento: sin_alternativas
+modelo: google/gemma-3-12b-it
+proveedor:
+- deepinfra
+prompt: resolver_abierto_v0.1
+k: 3
+muestras: 5
+temperatura: 0.7
+umbral_votos: 4
+tolerancia_valor: 0.02
+repetition_penalty: 1.1
+max_tokens: 1500
+particion: desarrollo
+bateria_fuente: completa (privada)
+modo: api
