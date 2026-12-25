@@ -20,8 +20,8 @@ Base de conocimiento del sistema RAG — **versión v5.1 (136 fichas)**.
 
 ## Origen y derechos
 
-- **Contenido propio:** las fichas son **síntesis propias**, redactadas a partir de *Física esencial* (Lumbreras Editores) y *Física: principios con aplicaciones* (Giancoli, 6.ª ed.). No reproducen texto de los libros; los citan con capítulo y páginas en el campo `fuente`.
-- **Ejemplos resueltos:** son problemas originales.
+- **Elaboración:** las fichas son **síntesis elaboradas con asistencia de IA y revisadas por el autor**, a partir de *Física esencial* (Lumbreras Editores) y *Física: principios con aplicaciones* (Giancoli, 6.ª ed.). Citan los libros con capítulo y páginas en el campo `fuente`.
+- **Ejemplos resueltos (35):** provienen de problemas resueltos de esos libros; cada ficha indica el libro y el capítulo en `fuente`.
 - **Fichas nuevas en la v5.1:** se agregaron 3 fichas para cubrir vacíos detectados en el material de la academia.
 
 ## Regla de segmentación

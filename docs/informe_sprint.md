@@ -2,6 +2,7 @@
 
 **Proyecto:** *Desarrollo y evaluación de un chatbot educativo basado en IA generativa y RAG para reforzar el aprendizaje de cinemática preuniversitaria en una academia de Chachapoyas*
 **Autor:** Elmer Dante Rojas Zuta · Proyecto de Investigación II (MIA-UNI)
+**Documento histórico:** describe el proyecto en la fecha del sprint. Desde diciembre de 2026 el tutor usa una interfaz web en lugar de WhatsApp.
 **Versión corregida.** Atiende las observaciones de la docente: se retira el enrutador de subtema y D2 ya no agrega datos externos. La versión entregada originalmente está en la rama `variantes-datos`.
 
 ## 1. Contexto
@@ -145,7 +146,7 @@ jupyter nbconvert --to notebook --execute notebooks/03_variantes_datos.ipynb
 
 - **Riesgo de sesgo optimista:** los problemas de la academia y los ejemplos del corpus se repiten por tipos. Sin el filtro anti-fuga, las mejoras aparentes se inflan, como mostró la sensibilidad de D2. El filtro se fija **antes** de medir.
 - **Riesgo de drift:** si la academia cambia su material o su forma de redactar, el corpus debe actualizarse.
-- **Sesgo de la batería:** la teoría y las no respondibles son en su mayoría generadas y están pendientes de revisión docente.
+- **Sesgo de la batería:** la teoría y las no respondibles son en su mayoría generadas y en la fecha del sprint estaban pendientes de revisión docente; el autor ya las revisó.
 - **Subtemas débiles:** MRUV y caída libre siguen en Recall@5 ≈ 0,21–0,25.
 - **Próximos pasos:**
   1. Construir el **corpus v6** con fichas faltantes (sombras, vectores, cruce de un río), ejemplos resueltos nuevos de MRUV, caída libre y MCU, y problemas de la reserva que pasen el filtro.

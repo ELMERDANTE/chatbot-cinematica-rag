@@ -1,3 +1,4 @@
+# PLANTILLA INICIAL (histórica): ningún programa la lee. Configuración vigente: ConfigTutor, en src/rag/tutor.py
 # Configuración del chatbot de cinemática (plantilla)
 # Estado de cada parámetro: definido | preliminar | calibrar (con desarrollo/validación)
 

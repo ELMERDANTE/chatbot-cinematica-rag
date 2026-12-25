@@ -1,6 +1,6 @@
 # src/
 
-Código fuente del chatbot (**en desarrollo**).
+Código fuente del tutor. Versión de la demostración: `1.0-candidata.3`.
 
 **Scripts disponibles**
 
@@ -13,20 +13,15 @@ Código fuente del chatbot (**en desarrollo**).
 | `rag/metricas.py` | Recall@k, Precision@k, MRR, nDCG, IC bootstrap y diferencias pareadas. |
 | `preparar_expansion.py` | Construye la variante de datos D2: agrega a cada ficha problemas reales de la reserva de Ágora (no están en la batería), con filtro de parecido Jaccard ≤ 0,45. |
 | `preparar_datos_publicos.py` | Genera los archivos públicos de `data/` a partir de los archivos de trabajo privados: corpus completo, batería sin textos protegidos, metadatos, registro de verificación e inventario. |
+| `preparar_ejemplos_d2.py` | Prepara los ejemplos de la variante de datos D2. |
+| `rag/denso.py` | Búsqueda por significado con vectores (embeddings). |
+| `rag/expansion.py` | Expansión supervisada: agrega a cada ficha, solo para la búsqueda, preguntas de desarrollo. |
+| `rag/chatbot.py` | Recuperador combinado, plantillas de prompt y conexión con los modelos de lenguaje. |
+| `rag/calculo.py` | Ejecuta en un proceso aparte el código Python que escribe el modelo y compara el resultado con las alternativas. |
+| `rag/tutor.py` | Tutor completo: buscar, resolver cinco veces, votar, decidir y redactar la guía. Contiene la configuración vigente (`ConfigTutor`). |
+| `rag/foto.py` | Transcripción de ejercicios fotografiados, que el estudiante confirma antes de consultar. |
+| `rag/simulacion.py` | Conversaciones de prueba con un estudiante simulado. |
 
- Módulos previstos, en el orden del pipeline:
+La interfaz web está en [`app/`](../app/README.md).
 
-| Módulo | Función |
-|---|---|
-| `ingesta` | Inventario, limpieza y versionado del corpus |
-| `chunking` | Segmentación por unidades semánticas |
-| `embeddings` | Representación vectorial de fragmentos y consultas |
-| `retrieval` | Búsqueda top-k por similitud coseno (y BM25 como referencia) |
-| `seleccion` | Filtro por umbral τ y abstención de nivel 1 |
-| `generacion` | Construcción del prompt y llamada al LLM |
-| `validacion` | Verificación del formato JSON y de las fuentes citadas |
-| `registro` | Escritura del log por consulta |
-| `whatsapp` | Integración con la API oficial de WhatsApp Business Platform |
-| `acceso` | Control de participantes (números cifrados con hash) |
-
-El mismo núcleo (`ingesta` → `registro`) se usa en la evaluación offline y en el piloto; WhatsApp solo transporta mensajes.
+**Previsto antes del piloto:** control de acceso con código por participante y almacenamiento seguro del registro de consultas.

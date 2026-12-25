@@ -43,7 +43,7 @@ El EDA verifica que ambos sean adecuados **antes** del experimento. Un corpus co
   - 81 de teoría, porque el material de la academia casi no trae preguntas conceptuales;
   - 39 no respondibles, que tienen que inventarse (una de las 40 es real).
 
-  Están pendientes de revisión docente.
+  En la fecha del análisis estaban pendientes de revisión docente; el autor ya las revisó.
 
 ![Partición por estrato](figuras/04_particion_estratos.png)
 
@@ -85,7 +85,7 @@ El EDA verifica que ambos sean adecuados **antes** del experimento. Un corpus co
 
 ## 4. Limitaciones
 
-- **Preguntas generadas:** la teoría y las no respondibles son, en su mayoría, generadas, y están pendientes de revisión docente.
+- **Preguntas generadas:** la teoría y las no respondibles son, en su mayoría, generadas, y en la fecha del análisis estaban pendientes de revisión docente.
 - **MCU:** depende en parte de material escolar externo adaptado al formato de la academia.
 - **Corpus:** pendiente de validación por expertos independientes.
 - **Tokens:** son estimaciones (1,6 tokens por palabra); el conteo exacto depende del modelo.

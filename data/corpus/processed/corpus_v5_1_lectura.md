@@ -1,6 +1,6 @@
 # Corpus de cinemática v5 — vista de lectura
 
-Generada a partir de `corpus_v5.jsonl`. Síntesis propias y problemas originales; todas las fichas están pendientes de validación.
+Generada a partir de `corpus_v5.jsonl`. Síntesis elaboradas con asistencia de IA y revisadas por el autor; los ejemplos provienen de problemas resueltos de los libros citados. Falta la validación por expertos independientes.
 
 | Subtema | Teoría | Procedimientos | Ejemplos | Total |
 |---|---:|---:|---:|---:|

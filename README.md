@@ -9,13 +9,13 @@
 | **Curso** | Proyecto de Investigación II |
 | **Docente** | Glen Dario Rodriguez Rafael |
 | **Tipo de tesis** | LLM + RAG (Retrieval-Augmented Generation) |
-| **Estado** | Datos preparados y analizados: corpus v5.1 (136 fichas), batería v4 (400 preguntas) y análisis exploratorio ([EDA](results/eda/EDA_resumen.md)). Implementación del prototipo pendiente. |
+| **Estado** | Datos preparados y analizados: corpus v5.1 (136 fichas), batería v4 (400 preguntas) análisis exploratorio ([EDA](results/eda/EDA_resumen.md)), buscador, tutor con Gemma 3 12B (versión 1.0-candidata.3) e interfaz web de demostración con texto y fotografía. Pendientes: evaluación final, piloto y estudio con estudiantes. |
 
 ---
 
 ## 1. Descripción
 
-Este repositorio contiene el trabajo de tesis sobre un **tutor de física por WhatsApp** que, antes de responder, recupera información de una base de conocimiento de cinemática validada por docentes y genera una respuesta pedagógica con **enfoque socrático**: guía al estudiante paso a paso en lugar de entregarle solo el resultado. Cuando no encuentra evidencia suficiente, el sistema **se abstiene** y deriva la consulta al docente.
+Este repositorio contiene el trabajo de tesis sobre un **tutor de cinemática con interfaz web, accesible desde el teléfono móvil,** que, antes de responder, recupera información de una base de conocimiento de cinemática (136 fichas; validación por expertos pendiente) y genera una respuesta pedagógica con **enfoque socrático**: guía al estudiante paso a paso en lugar de entregarle solo el resultado. Resuelve cada consulta cinco veces: si coinciden menos de cuatro soluciones, **deriva la consulta al docente**; si la pregunta no es de cinemática, **se abstiene**.
 
 **Dominio:** cinemática preuniversitaria — MRU, MRUV, caída libre, tiro parabólico y movimiento circular.
 
@@ -23,21 +23,23 @@ El sistema es una herramienta de **refuerzo extracurricular**; no reemplaza al d
 
 ## 2. Preguntas de investigación
 
-- **Problema general:** ¿En qué medida el uso de un chatbot educativo basado en IA generativa y RAG, accesible a través de WhatsApp, mejora el rendimiento en cinemática de los estudiantes preuniversitarios, en comparación con el refuerzo académico convencional?
+- **Problema general:** ¿En qué medida el uso de un chatbot educativo basado en IA generativa y RAG, accesible desde dispositivos móviles mediante una interfaz web y con capacidad para recibir consultas textuales y visuales, mejora el rendimiento en cinemática de los estudiantes preuniversitarios, en comparación con el refuerzo académico convencional?
 - **Pregunta técnica:** ¿En qué medida la recuperación de información (RAG) mejora la corrección y la fidelidad de las respuestas respecto del mismo LLM sin recuperación?
 
 Problemas, objetivos e hipótesis completos, con su operacionalización: [`docs/matriz_consistencia.md`](docs/matriz_consistencia.md).
 
 ## 3. Arquitectura del sistema
 
-![Arquitectura del prototipo](docs/figuras/arquitectura.png)
+![Esquema del tutor](docs/figuras/arquitectura_tutor_v1.png)
 
 Una consulta recorre el siguiente flujo:
 
 ```
-Consulta (WhatsApp) → control de acceso → preprocesamiento → retrieval (top-k)
-→ selección de contexto (umbral τ / abstención) → prompt pedagógico → LLM
-→ validación de la respuesta → respuesta al estudiante + registro
+Consulta escrita o fotografía (interfaz web) → el estudiante confirma el texto
+→ buscador: 3 fichas (BM25 con expansión + multilingual-e5-small)
+→ Gemma 3 12B plantea 5 soluciones y Python calcula → voto
+→ 4 o 5 votos: guía sin la respuesta final · menos de 4: deriva al docente · otro tema: se abstiene
+→ registro de la consulta
 ```
 
 ## 4. Diseño experimental
@@ -45,9 +47,7 @@ Consulta (WhatsApp) → control de acceso → preprocesamiento → retrieval (to
 La evaluación tiene dos componentes:
 
 1. **Evaluación técnica (offline):** un banco controlado de 400 preguntas de cinemática, dividido en desarrollo (200), validación (80) y evaluación final (120, sellada). Se compara el sistema **con RAG** frente al **mismo LLM sin RAG** (línea base), y se comparan modelos de distinto costo.
-2. **Estudio educativo:** diseño cuasi-experimental con dos aulas (grupo experimental y grupo de comparación), pre-test y post-test, analizado con ANCOVA.
-
-![Flujo experimental](docs/figuras/flujo_experimental.png)
+2. **Estudio educativo:** dos grupos asignados por sorteo dentro de cada aula (tutor y refuerzo convencional), pre-test y post-test, analizado con ANCOVA. Piloto descriptivo desde la quincena de enero hasta fines de febrero de 2027; estudio principal de marzo a julio de 2027.
 
 ### Métricas principales
 
@@ -59,10 +59,10 @@ La evaluación tiene dos componentes:
 
 ### Principios de reproducibilidad
 
-- Toda la configuración vive en un único archivo versionado (`config/`), identificado por su hash.
+- La configuración del tutor está en un solo lugar, la clase `ConfigTutor` de `src/rag/tutor.py`, y se identifica por su hash.
 - El corpus, el índice, los embeddings y la plantilla del prompt se versionan.
 - Cada consulta genera un registro trazable (`evaluation/log_schema.json`).
-- El conjunto de evaluación final se ejecuta **una sola vez**, con la configuración y los umbrales congelados de antemano.
+- El conjunto de evaluación final se usa en **una sola evaluación**, con la configuración congelada de antemano: tres ejecuciones seguidas sin cambios; la primera es la oficial y las otras dos miden la variación. Prevista para la primera quincena de febrero de 2027.
 - Los LLM no garantizan respuestas idénticas entre ejecuciones: se reproduce la **configuración** y la variabilidad se mide repitiendo un subconjunto fijo de preguntas.
 
 ## 5. Análisis exploratorio de datos (EDA)
@@ -219,7 +219,27 @@ En el sprint anterior el RAG ayudó en teoría pero casi nada en práctica: el l
 | Llama 3.1 8B | 0,544 | 0,506 | 0,528 | 0,689 | 0,006 |
 | Gemma 3 4B | 0,550 | 0,589 | 0,522 | 0,556 | 1,000 |
 
-## 15. Estructura del repositorio
+## 15. Tutor, preguntas sin alternativas e interfaz web
+
+- **Tutor:** [`src/rag/tutor.py`](src/rag/tutor.py) · notebook: [`notebooks/11_tutor.ipynb`](notebooks/11_tutor.ipynb) · decisiones de diseño: [`docs/bitacora_decisiones.md`](docs/bitacora_decisiones.md).
+- **Preguntas sin alternativas:** [`experiments/sin_alternativas/`](experiments/sin_alternativas/README.md) · notebook: [`notebooks/12_sin_alternativas.ipynb`](notebooks/12_sin_alternativas.ipynb).
+- **Interfaz web de demostración (texto y fotografía):** [`app/`](app/README.md) · notebook (Google Colab): [`notebooks/13_prototipo_web.ipynb`](notebooks/13_prototipo_web.ipynb).
+
+| Umbral de votos, Gemma 3 12B (desarrollo, 180 respondibles) | Responde | Exactitud al responder | Errores por cada 100 |
+|---|---|---|---|
+| Sin umbral | 100 % | 83,9 % | 16,1 |
+| 3 de 5 | 92,2 % | 86,8 % | 12,2 |
+| **4 de 5 (adoptado)** | **81,1 %** | **91,8 %** | **6,7** |
+| 5 de 5 | 66,1 % | 95,0 % | 3,3 |
+
+| Mismas 119 preguntas de cálculo (desarrollo) | Exactitud | Responde (4 o más votos) | Errores entregados |
+|---|---|---|---|
+| Con alternativas | 81,5 % | 77,3 % | 9 |
+| Sin alternativas | 63,0 % | 63,9 % | 9 |
+
+Son resultados de desarrollo, no de la evaluación final. La interfaz web es una demostración: el enlace cambia en cada sesión de Colab y todavía no se ha usado con estudiantes.
+
+## 16. Estructura del repositorio
 
 ```
 chatbot-cinematica-rag/
@@ -227,57 +247,60 @@ chatbot-cinematica-rag/
 ├── .gitignore              ← excluye datos sensibles, credenciales y resultados pesados
 ├── .env.example            ← plantilla de variables de entorno (sin claves reales)
 ├── requirements.txt        ← dependencias previstas (preliminar)
-├── docs/                   ← documentación de la tesis (informe_sprint.md, matriz_consistencia.md)
+├── app/                    ← interfaz web de demostración (Gradio)
+├── docs/                   ← documentación de la tesis (informe_sprint.md, matriz_consistencia.md, bitacora_decisiones.md)
 │   ├── entregables/        ← entregables del curso (diseño del flujo experimental)
 │   └── figuras/            ← diagramas: arquitectura, flujo experimental, modelo conceptual
-├── config/                 ← configuración versionada del sistema (config.yaml)
+├── config/                 ← plantilla inicial del diseño (histórica); la configuración vigente está en src/rag/tutor.py
 ├── data/                   ← datos publicados (ver data/README.md)
-│   ├── corpus/             ← corpus v5.1: 136 fichas (síntesis propias) + manifiesto; variantes/: datos de las variantes y de la ampliación candidata a v6
+│   ├── corpus/             ← corpus v5.1: 136 fichas (síntesis elaboradas con asistencia de IA y revisadas por el autor) + manifiesto; variantes/: datos de las variantes y de la ampliación candidata a v6
 │   ├── bateria/            ← batería v4: versión pública, metadatos y registro de verificación
 │   └── eda/                ← inventario de fuentes revisadas
 ├── prompts/                ← plantillas versionadas del prompt pedagógico
-├── src/                    ← código fuente (rag/: recuperación, enrutador, métricas, búsqueda densa, expansión y chatbot completo)
+├── src/                    ← código fuente (rag/: recuperación, enrutador, métricas, búsqueda densa, expansión, chatbot, tutor y lectura de fotos)
 ├── evaluation/             ← protocolo, métricas y esquema de registro
-├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/, embeddings_contextuales/, chatbot_llama/, modelos_pequenos/, razonamiento/)
-├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda, 07_embeddings_contextuales, 08_chatbot_llama, 09_modelos_pequenos, 10_razonamiento
+├── experiments/            ← ejecuciones registradas (feature_engineering/, variantes_datos/, importancia_variables/, optimizacion_hiperparametros/, arquitectura_busqueda/, embeddings_contextuales/, chatbot_llama/, modelos_pequenos/, razonamiento/, sin_alternativas/)
+├── notebooks/              ← análisis ejecutados: 01_eda, 02_feature_engineering, 03_variantes_datos, 04_importancia_variables, 05_optimizacion_hiperparametros, 06_arquitectura_busqueda, 07_embeddings_contextuales, 08_chatbot_llama, 09_modelos_pequenos, 10_razonamiento, 11_tutor, 12_sin_alternativas, 13_prototipo_web
 └── results/                ← resultados agregados (eda/: informe, figuras y tablas)
 ```
 
 Cada carpeta contiene su propio `README.md` con su propósito y su contenido previsto.
 
-## 16. Política de datos y ética
+## 17. Política de datos y ética
 
 - **Este repositorio no contiene datos personales de estudiantes.** Los registros de interacción se anonimizan y se almacenan fuera del repositorio.
-- **El corpus se publica completo:** son síntesis propias que citan sus fuentes (Lumbreras y Giancoli) sin reproducir su texto.
+- **El corpus se publica completo:** son síntesis elaboradas con asistencia de IA y revisadas por el autor, que citan sus fuentes (Lumbreras y Giancoli). Los ejemplos resueltos provienen de problemas resueltos de esos libros.
 - **La batería se publica para que pueda verificarse:** las preguntas de la academia Ágora y las generadas, con su texto completo; las tomadas de libros con derechos de autor, con su referencia exacta, su clave y su solución, pero sin el enunciado. Cada pregunta tiene su fuente y su estado de verificación, y cada modificación tiene su motivo registrado.
 - **Versión congelada:** como la batería es pública, los resultados se reportan sobre la versión congelada e identificada por su hash (ver `data/bateria/README.md`).
 - **Escaneos:** los escaneos de libros no se publican.
 - Las claves de API se gestionan con variables de entorno (`.env`), nunca en el código.
 - El tratamiento de datos se ajusta a la Ley N.° 29733, Ley de Protección de Datos Personales (Perú).
 
-## 17. Hoja de ruta
+## 18. Hoja de ruta
 
 - [x] Proyecto de investigación (capítulos I–IV)
 - [x] Diseño reproducible del flujo experimental
 - [x] Estructura del repositorio
-- [ ] Diagnóstico inicial (prueba por subtemas y encuesta) — ciclo 2026-II
 - [x] Construcción de la base de conocimiento (corpus v5.1, 136 fichas) — validación por expertos pendiente
 - [x] Construcción del banco de 400 preguntas y su partición (batería v4)
 - [x] Análisis exploratorio de datos (EDA)
 - [x] Feature engineering y experimentos A/B de recuperación
 - [x] Variantes de datos con el mismo corpus (informe de sprint, versión corregida)
 - [x] Importancia de variables del buscador y matriz de consistencia
-- [ ] Experimento de generación: LLM solo vs LLM + RAG
+- [x] Experimento de generación: LLM solo vs LLM + RAG (validación y desarrollo)
 - [x] Optimización de hiperparámetros del buscador
 - [x] Otros algoritmos y arquitecturas del buscador (denso, híbrido y expansión supervisada)
 - [x] Embeddings contextuales (e5) y combinación con la expansión supervisada
 - [ ] Corpus v6: fichas nuevas, ejemplos resueltos y problemas de la academia
-- [ ] Implementación del prototipo (RAG + LLM + WhatsApp)
-- [ ] Evaluación técnica (desarrollo → validación → congelamiento → evaluación final)
-- [ ] Validación de instrumentos (pre-test, post-test, encuestas)
-- [ ] Intervención con estudiantes — ciclo 2027-I
-- [ ] Análisis de resultados e informe final
+- [x] Tutor con voto de cinco soluciones, cálculo en Python y derivación al docente
+- [x] Interfaz web de demostración, con texto y fotografía
+- [ ] Enlace fijo, código por estudiante y prueba con fotografías — antes del piloto
+- [ ] Evaluación final con las 120 preguntas reservadas — primera quincena de febrero de 2027
+- [ ] Validación de instrumentos (pre-test, post-test, cuestionario y rúbrica)
+- [ ] Piloto descriptivo con 30 estudiantes — quincena de enero a fines de febrero de 2027
+- [ ] Estudio principal — marzo a julio de 2027
+- [ ] Análisis de resultados y tesis
 
-## 18. Cómo citar
+## 19. Cómo citar
 
 > Rojas Zuta, E. D. (2026). *Desarrollo y evaluación de un chatbot educativo basado en IA generativa y RAG para reforzar el aprendizaje de cinemática preuniversitaria en una academia de Chachapoyas* [Proyecto de tesis de maestría]. Universidad Nacional de Ingeniería.
